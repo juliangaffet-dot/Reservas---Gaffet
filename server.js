@@ -853,20 +853,26 @@ function logoSrcDe(){ return hasMedia('logo') ? '/media/logo' : '/03%20KINE%20IS
 
 // ─── RENDER DE LA LANDING DESDE LA CONFIG ────────────────────────────────────
 function renderLanding(cfg){
-  const olive = colorPrincipal(cfg);
-  const oliveDark = darken(olive, 0.28);
-  const oliveDeep = darken(olive, 0.48);
-  const logoSrc = logoSrcDe();
+  // Estética Kine House: Poppins, oliva #7b753f, gris #3c393a, arena #faf4f0
+  const OL = '#7b753f', OLL = '#A39C5E', GR = '#3c393a', AR = '#faf4f0';
+  const LOGO_CLARO = 'data:image/png;base64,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';
+  const ISO_CLARO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAC7AQMAAAA0ZWIgAAAABlBMVEUAAAD69PDQWZlsAAAAAXRSTlMAQObYZgAAAspJREFUeNrtmEGumzAQhn87KLCIGpZZVCpHyAEilaPkKKz6jlUU9SBUvYC7oxJiusAGG89MnrJr9djkoe+NPfk8HlsBPp7/9zHfklebvH0ynQyvuMuwRy3CA3AS4Wn3btMpkWYUP0RvNAiRBwBJRjH87Odl4X0Nj4fy7r4DP24wPRd5jOIzeEk+dtCHFOxyERG9EREXeQx/cI7OREQlUeRoi6wBUJrRBhsAM5QymSTYapVHRORKIhrzSAMATptzEKBdqo+HhZbPmYgIQkIIgrhh61zQBptckId3XpAFtjIfuUzLYbE3rNlet8iLtzfEWyrA+16jL2cL4NCtezfaxqucZTLCOudXFyKvAKqdoCrAnhF09PDAlni3wBNr777AayivRNBlrazBC9qypRmAjaYc9pPapT5MntKmjSmvywqLfO8ViXDKVtputma+EtK+lUGuvJI5Rwm2+RbbYKfMaZj9l87Zc0VLRL/Id65tVWgOkQWzxdZhK2gSWHse1qygKHLUoNOgmtCgwR6CoSCINcQL0hMqckElZZGTNuyIVyU4DQ4afEAxVCa6KDVUdfKwVLcynLWvMjWNDMe2lrN15ORsf3OFbVdBhQwf/BIs05Q0y3NWXIezQRC39a0iKMCp4U4zu10EGilb5+8kbLaO7X8e/owawx9jTBvDB3veW/0iUBIRnZcM2C1I/AmxwFnr1BPfV6Pvmftb4DiGRs9ANz3pQ4y/eD0rqRKeDltIsOP6g9U6X/zfRt4OjD8Lxd+7mhQr18Z9sX6lYbCnlo27eCFFcv7e1297xl/ab7uX23irnQ6NAKenR0ctQK4401OweOlYZuSmx7J5/bTvtEvETRt21u4mXwTIFOfuPlR12lfpecjIjSI7AHbQhnXKpdCMAsz97Ye9CdBl/vaX30Yb9izAvF3b3XJVQuTir9dqSPqZogNg3cePUv/y8xc2oTrWeiBe4QAAAABJRU5ErkJggg==';
   const heroHas = hasMedia('hero');
-  const nosHas  = hasMedia('nosotros');
 
   const h = cfg.hero||{}, se=cfg.servicios||{}, no=cfg.nosotros||{}, eq=cfg.equipo||{}, ub=cfg.ubicacion||{}, ct=cfg.cta||{};
+  const sinEmoji = s => String(s==null?'':s).replace(/\p{Extended_Pictographic}\uFE0F?\s?/gu,'').trim();
 
-  const servItems = (se.items||[]).map((it,i)=>`
-        <div class="scard"><div class="ic">${esc(it.icono)}</div><h3>${esc(it.nombre)}</h3><p>${esc(it.desc)}</p><div class="arrow">→</div></div>`);
-  // agrupar en filas de 2
-  let servRows='';
-  for(let i=0;i<servItems.length;i+=2){ servRows+=`<div class="brow">${servItems.slice(i,i+2).join('')}</div>`; }
+  const servItems = (se.items||[]).map((it,i)=>{
+    const foto = hasMedia('servicio-'+i) ? ` style="background-image:linear-gradient(180deg,rgba(40,38,38,0) 25%,rgba(40,38,38,.92) 100%),url(/media/servicio-${i});"` : '';
+    return `
+    <article class="svc${foto?' has-foto':''}"${foto}>
+      ${foto?'':`<img class="svc-wm" src="${ISO_CLARO}" alt="" aria-hidden="true">`}
+      <span class="num">${String(i+1).padStart(2,'0')}</span>
+      <h3>${esc(sinEmoji(it.nombre))}</h3>
+      <p>${esc(it.desc)}</p>
+      <a href="/" class="more">Reservar turno →</a>
+    </article>`;
+  }).join('');
 
   const msgWaBase = (typeof eq.mensajeWa === 'string' && eq.mensajeWa.trim()) ? eq.mensajeWa : DEFAULT_WEB.equipo.mensajeWa;
   const teamItems = (eq.items||[]).map((m,i)=>{
@@ -874,266 +880,286 @@ function renderLanding(cfg){
     const msgWa = msgWaBase.replace(/\{nombre\}/g, String(m.nombre||'').trim());
     const waHref = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(msgWa);
     const contacto = tel ? `
-          <div class="tcontact">
-            <button type="button" class="tcbtn" onclick="toggleContacto(${i})">Contactar</button>
-            <div class="tcopts" id="tcopts-${i}">
-              <a href="tel:+${tel}" class="tcopt call">📞 Llamar</a>
-              <a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" class="tcopt wa">💬 WhatsApp</a>
-            </div>
-          </div>` : '';
-    const avatar = hasMedia('equipo-'+i)
-      ? `<div class="tavatar" style="background-image:url(/media/equipo-${i});background-size:cover;background-position:center;"></div>`
-      : `<div class="tavatar">${esc(m.iniciales)}</div>`;
+      <div class="tcontact">
+        <button type="button" class="tcbtn" onclick="toggleContacto(${i})">Contactar</button>
+        <div class="tcopts" id="tcopts-${i}">
+          <a href="tel:+${tel}" class="tcopt">Llamar</a>
+          <a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" class="tcopt wa">WhatsApp</a>
+        </div>
+      </div>` : '';
+    const foto = hasMedia('equipo-'+i)
+      ? `<div class="tfoto" style="background-image:url(/media/equipo-${i});" role="img" aria-label="${esc(m.nombre)}"></div>`
+      : `<div class="tfoto vacia"><span>${esc(m.iniciales)}</span></div>`;
     return `
-        <div class="tmember">${avatar}<h3>${esc(m.nombre)}</h3><div class="role">${esc(m.rol)}</div><span class="mp">${esc(m.mp)}</span>${contacto}</div>`;
+    <div class="tmember">
+      ${foto}
+      <div class="tline"></div>
+      <h3>${esc(m.nombre)}</h3>
+      <div class="role">${esc(m.rol)}</div>
+      <span class="mp">${esc(m.mp)}</span>
+      ${contacto}
+    </div>`;
   }).join('');
 
   const secServicios = se.visible===false ? '' : `
-  <section class="section" id="servicios"${fondoSeccion(se,'fondo-servicios')}>
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="tag"><span class="dot"></span> Qué hacemos</span>
-          <h2 class="sec-title" style="margin-top:14px;">${esc(se.titulo)}</h2></div>
-        <p class="sec-sub">${esc(se.sub)}</p>
-      </div>
-      ${servRows}
+<section class="servicios" id="servicios">
+  <div class="wrap sec-head">
+    <div>
+      <div class="kicker light">Qué hacemos</div>
+      <h2 class="title">${esc(se.titulo)}</h2>
     </div>
-  </section>`;
+    <p class="sub light">${esc(se.sub)}</p>
+  </div>
+  <div class="svc-grid">${servItems}</div>
+</section>`;
 
-  const fondoNos = fondoSeccion(no,'fondo-nosotros');
   const secNosotros = no.visible===false ? '' : `
-  <section class="section"${fondoNos ? fondoNos.replace('style="','style="padding-top:58px;') : ' style="padding-top:0;"'}>
-    <div class="wrap">
-      <div class="about">
-        <div class="about-txt">
-          <span class="tag"><span class="dot"></span> Quiénes somos</span>
-          <h2>${esc(no.titulo)}</h2>
-          <p>${esc(no.p1)}</p>
-          <p>${esc(no.p2)}</p>
-        </div>
-        <div class="about-visual" style="${nosHas?`background-image:url(/media/nosotros);background-size:cover;background-position:center;`:''}">
-          ${nosHas?'':`<div class="ph"><img src="${logoSrc}" alt=""><span>Foto del equipo</span></div>`}
-        </div>
-      </div>
+<section class="enfoque" id="enfoque">
+  <div class="wrap narrow">
+    <div class="kicker">Quiénes somos</div>
+    <div class="line"></div>
+    <h2 class="big">${esc(no.titulo)}</h2>
+    <div class="cols">
+      <p>${esc(no.p1)}</p>
+      <p>${esc(no.p2)}</p>
     </div>
-  </section>`;
+  </div>
+</section>`;
 
-  const fondoEq = fondoSeccion(eq,'fondo-equipo');
   const secEquipo = eq.visible===false ? '' : `
-  <section class="section"${fondoEq ? fondoEq.replace('style="','style="padding-top:58px;') : ' style="padding-top:0;"'}>
-    <div class="wrap">
-      <div class="sec-head"><div><span class="tag"><span class="dot"></span> Nuestro equipo</span>
-        <h2 class="sec-title" style="margin-top:14px;">${esc(eq.titulo)}</h2></div></div>
-      <div class="team-grid">${teamItems}</div>
+<section class="equipo" id="equipo">
+  <div class="wrap narrow">
+    <div class="center">
+      <div class="kicker">Nuestro equipo</div>
+      <div class="line mid"></div>
+      <h2 class="title">${esc(eq.titulo)}</h2>
     </div>
-  </section>`;
+    <div class="team-grid">${teamItems}</div>
+  </div>
+</section>`;
 
-  const fondoCta = fondoSeccion(ct,'fondo-cta');
   const mapaHTML = (ub.visible===false || ub.mapaVisible===false) ? '' : `
     <iframe class="loc-map" src="${esc(mapaEmbedSrc(ub))}" title="Ubicación de Kine House" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
   const secUbic = ub.visible===false ? '' : `
-  <section class="loc-band" id="ubicacion"${fondoSeccion(ub,'fondo-ubicacion')}>
-    <div class="wrap loc-head">
-      <span class="tag"><span class="dot"></span> Ubicación</span>
+<section class="ubicacion" id="ubicacion">
+  <div class="wrap narrow loc">
+    <div>
+      <div class="kicker">Ubicación</div>
+      <div class="line"></div>
       <h2 class="addr">${esc(ub.direccion)}</h2>
       <div class="city">${esc(ub.ciudad)}</div>
-      <a href="${esc(ub.maps)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Cómo llegar ↗</a>
+      <a href="${esc(ub.maps)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Cómo llegar ↗</a>
     </div>
-${mapaHTML}
-  </section>`;
+    ${mapaHTML}
+  </div>
+</section>`;
 
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="${oliveDeep}">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Kine House">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-  <link rel="apple-touch-icon" href="/icon-192.png">
-  <title>Kine House — Centro de Kinesiología y Fisioterapia</title>
-  <meta property="og:title" content="Kine House">
-  <meta property="og:description" content="Centro de Kinesiología y Fisioterapia · Readaptación Física en Salta">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#faf8f4; --bg-2:#f4f0e8; --card:#ffffff;
-      --olive:${olive}; --olive-dark:${oliveDark}; --olive-deep:${oliveDeep};
-      --ink:#26261f; --muted:#8a877a; --line:#ece7db; --accent:#c7643c;
-      --display:'Space Grotesk',sans-serif; --sans:'DM Sans',sans-serif; --r:22px;
-    }
-    *{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;}
-    body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-    a{color:inherit;text-decoration:none;} img{max-width:100%;display:block;}
-    .wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
-    .tag{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:99px;background:rgba(138,140,82,0.12);color:var(--olive-dark);}
-    .tag .dot{width:6px;height:6px;border-radius:50%;background:var(--olive);}
-    .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 28px);max-width:1120px;display:flex;align-items:center;justify-content:space-between;padding:11px 12px 11px 20px;background:rgba(255,255,255,0.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;box-shadow:0 6px 24px rgba(74,76,44,0.06);}
-    .nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:18px;font-weight:600;color:var(--ink);}
-    .nav-brand .iso{width:30px;height:30px;border-radius:9px;object-fit:contain;background:#fff;padding:2px;border:1px solid var(--line);}
-    .nav-right{display:flex;align-items:center;gap:6px;}
-    .nav-link{font-size:14px;font-weight:500;color:var(--muted);padding:9px 14px;border-radius:99px;transition:.15s;}
-    .nav-link:hover{color:var(--ink);background:var(--bg-2);}
-    .nav-cta{font-size:14px;font-weight:600;color:#fff;background:var(--ink);padding:11px 20px;border-radius:99px;transition:.15s;}
-    .nav-cta:hover{background:var(--olive-dark);}
-    @media(max-width:640px){ .nav-link.hs{display:none;} }
-    .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;}
-    .hero-photo{position:absolute;inset:0;background:linear-gradient(150deg,var(--olive) 0%,var(--olive-deep) 100%);${heroHas?`background-image:url(/media/hero);background-size:cover;background-position:center;`:''}}
-    .hero-photo .hero-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(255,255,255,0.4);}
-    .hero-photo .hero-ph img{width:120px;filter:brightness(0) invert(1);opacity:0.5;}
-    .hero-photo .hero-ph span{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;}
-    .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(30,30,24,0.78) 0%, rgba(30,30,24,0.35) 45%, rgba(30,30,24,0.15) 100%);}
-    .hero-content{position:relative;z-index:2;padding-bottom:74px;padding-top:140px;color:#fff;max-width:1120px;}
-    .hero-content .tag.light{background:rgba(255,255,255,0.16);color:#fff;}
-    .hero-content .tag.light .dot{background:#fff;}
-    .hero-content h1{font-family:var(--display);font-weight:600;font-size:64px;line-height:1.0;letter-spacing:-0.03em;margin:22px 0 18px;color:#fff;}
-    .hero-content h1 .hl{color:#e7e4c8;}
-    .hero-content p{font-size:19px;color:rgba(255,255,255,0.85);max-width:460px;font-weight:300;margin-bottom:34px;}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
-    .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:16px;font-weight:600;padding:15px 30px;border-radius:99px;cursor:pointer;transition:.15s;border:none;}
-    .btn-primary{background:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,0.18);}
-    .btn-primary:hover{background:var(--bg-2);transform:translateY(-2px);}
-    .btn-light{background:rgba(255,255,255,0.14);color:#fff;border:1.5px solid rgba(255,255,255,0.35);}
-    .btn-light:hover{background:rgba(255,255,255,0.24);}
-    .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);}
-    .btn-ghost:hover{border-color:var(--olive);}
-    @media(max-width:640px){ .hero-content h1{font-size:42px;} .hero{min-height:82vh;} .hero-content{padding-bottom:52px;} }
-    .section{padding:88px 0;}
-    .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px;flex-wrap:wrap;}
-    .sec-title{font-family:var(--display);font-weight:600;font-size:36px;line-height:1.08;letter-spacing:-0.02em;}
-    .sec-sub{color:var(--muted);max-width:400px;font-weight:300;}
-    @media(max-width:640px){ .section{padding:60px 0;} .sec-title{font-size:28px;} }
-    .brow{display:flex;justify-content:space-between;margin-bottom:16px;}
-    .scard{width:48.5%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;transition:.2s;position:relative;overflow:hidden;}
-    .scard:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(74,76,44,0.10);border-color:transparent;}
-    .scard .ic{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:18px;background:rgba(138,140,82,0.13);}
-    .scard h3{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:8px;}
-    .scard p{font-size:14.5px;color:var(--muted);font-weight:300;line-height:1.6;}
-    .scard .arrow{margin-top:14px;color:var(--olive);font-size:20px;opacity:0;transform:translateX(-6px);transition:.2s;}
-    .scard:hover .arrow{opacity:1;transform:translateX(0);}
-    @media(max-width:680px){ .brow{flex-direction:column;} .scard{width:100%;margin-bottom:16px;} }
-    .about{background:var(--bg-2);border-radius:34px;padding:56px 52px;display:flex;justify-content:space-between;align-items:center;}
-    .about-txt{width:54%;}
-    .about-txt h2{font-family:var(--display);font-weight:600;font-size:32px;letter-spacing:-0.02em;margin:14px 0 16px;line-height:1.12;}
-    .about-txt p{color:var(--muted);font-weight:300;margin-bottom:14px;}
-    .about-visual{width:40%;height:300px;border-radius:24px;background:linear-gradient(150deg,var(--olive),var(--olive-deep));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(74,76,44,0.18);}
-    .about-visual .ph{color:rgba(255,255,255,0.6);text-align:center;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;}
-    .about-visual .ph img{width:80px;margin:0 auto 10px;filter:brightness(0) invert(1);opacity:.85;}
-    @media(max-width:820px){ .about{flex-direction:column;padding:38px 26px;} .about-txt{width:100%;margin-bottom:24px;} .about-visual{width:100%;height:220px;} }
-    .team-grid{display:flex;justify-content:space-between;}
-    .tmember{width:32%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 24px;text-align:center;transition:.2s;}
-    .tmember:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(74,76,44,0.10);}
-    .tavatar{width:78px;height:78px;border-radius:24px;margin:0 auto 16px;background:linear-gradient(145deg,var(--olive),var(--olive-dark));display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:24px;font-weight:600;color:#fff;}
-    .tmember h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:3px;}
-    .tmember .role{font-size:13px;color:var(--muted);margin-bottom:10px;}
-    .tmember .mp{display:inline-block;font-size:12px;font-weight:600;color:var(--olive-dark);background:rgba(138,140,82,0.12);border-radius:99px;padding:4px 13px;}
-    .tcontact{margin-top:16px;}
-    .tcbtn{font:inherit;font-size:13px;font-weight:600;color:#fff;background:var(--olive-dark);border:none;border-radius:99px;padding:9px 22px;cursor:pointer;transition:.15s;}
-    .tcbtn:hover{background:var(--olive-deep);}
-    .tcopts{display:none;flex-direction:column;gap:8px;margin-top:12px;}
-    .tcopts.open{display:flex;}
-    .tcopt{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;padding:11px 16px;border-radius:12px;transition:.15s;}
-    .tcopt.call{background:var(--bg-2);color:var(--ink);border:1px solid var(--line);}
-    .tcopt.call:hover{border-color:var(--olive);}
-    .tcopt.wa{background:#25d366;color:#fff;}
-    .tcopt.wa:hover{background:#1eb955;}
-    @media(max-width:720px){ .team-grid{flex-direction:column;} .tmember{width:100%;margin-bottom:14px;} }
-    .close{display:block;}
-    .close-cta{width:100%;background:linear-gradient(150deg,var(--ink),var(--olive-deep));color:#fff;border-radius:30px;padding:52px 46px;position:relative;overflow:hidden;}
-    .close-cta .blob{position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(199,100,60,0.25);top:-70px;right:-50px;filter:blur(6px);}
-    .close-cta h2{font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:-0.02em;margin-bottom:12px;position:relative;line-height:1.1;}
-    .close-cta p{color:rgba(255,255,255,0.75);font-weight:300;margin-bottom:28px;position:relative;}
-    .close-cta .btn-primary{background:#fff;color:var(--ink);position:relative;}
-    .loc-band{padding:26px 0 0;}
-    .loc-head{text-align:center;margin-bottom:38px;}
-    .loc-head .tag{margin-bottom:16px;}
-    .loc-head .addr{font-family:var(--display);font-size:38px;font-weight:600;letter-spacing:-0.02em;line-height:1.1;margin-bottom:6px;}
-    .loc-head .city{color:var(--muted);margin-bottom:24px;}
-    .loc-map{width:100%;height:440px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:block;}
-    @media(max-width:760px){ .close-cta{padding:36px 28px;} .close-cta h2{font-size:28px;}
-      .loc-band{padding-top:14px;} .loc-head{margin-bottom:28px;} .loc-head .addr{font-size:27px;} .loc-map{height:300px;} }
-    .footer{padding:50px 0 40px;border-top:1px solid var(--line);margin-top:80px;}
-    .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center;}
-    .footer-brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-size:19px;font-weight:600;}
-    .footer-brand .iso{width:34px;height:34px;border-radius:9px;background:#fff;padding:2px;border:1px solid var(--line);object-fit:contain;}
-    .footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--muted);}
-    .footer-links a:hover{color:var(--ink);}
-    .footer-copy{width:100%;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="${GR}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kine House">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Kine House — Centro de Kinesiología y Fisioterapia</title>
+<meta property="og:title" content="Kine House">
+<meta property="og:description" content="Centro de Kinesiología y Fisioterapia · Readaptación Física en Salta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ol:${OL};--oll:${OLL};--gr:${GR};--ar:${AR};--grd:#2e2c2c;--muted:#6a6562;--soft:#d6cfc7;--track:.2em;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--gr);color:var(--ar);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;} img{max-width:100%;display:block;}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px;}
+.wrap.narrow{max-width:1120px;}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ol);}
+.kicker.light{color:var(--oll);}
+.line{width:56px;height:3px;background:var(--ol);margin:22px 0 28px;}
+.line.mid{margin:22px auto 28px;}
+.title{font-size:clamp(28px,3.4vw,42px);font-weight:600;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;margin-top:16px;}
+.center .title{margin-top:0;}
+.sub{font-size:15px;font-weight:300;line-height:1.7;color:var(--muted);max-width:420px;}
+.sub.light{color:var(--soft);}
+.center{text-align:center;}
+.btn{display:inline-block;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:var(--track);text-transform:uppercase;padding:18px 32px;border:0;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+.btn-ol{background:var(--ol);color:var(--ar);}
+.btn-ol:hover{background:var(--ar);color:var(--gr);}
+.btn-gr{background:var(--gr);color:var(--ar);}
+.btn-gr:hover{background:var(--ar);color:var(--gr);}
+.btn-outline{border:1px solid var(--gr);color:var(--gr);padding:15px 26px;margin-top:36px;}
+.btn-outline:hover{background:var(--gr);color:var(--ar);}
+.link-line{display:inline-block;padding:8px 0;border-bottom:1px solid var(--oll);font-size:12px;font-weight:500;letter-spacing:var(--track);text-transform:uppercase;}
+.link-line:hover{color:var(--oll);}
+
+/* NAV */
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;}
+.nav-logo img{width:118px;height:auto;}
+.nav-right{display:flex;align-items:center;gap:36px;flex-wrap:wrap;}
+.nav-link{font-size:12px;font-weight:500;letter-spacing:var(--track);text-transform:uppercase;color:#e6dfd6;}
+.nav-link:hover{color:var(--oll);}
+.nav-cta{background:var(--ar);color:var(--gr);padding:14px 24px;font-size:12px;font-weight:600;letter-spacing:var(--track);text-transform:uppercase;}
+.nav-cta:hover{background:var(--ol);color:var(--ar);}
+@media(max-width:700px){ .nav-link{display:none;} .nav-logo img{width:96px;} }
+
+/* HERO */
+.hero{position:relative;background:var(--gr);overflow:hidden;}
+.hero-wm{position:absolute;right:-6%;bottom:-12%;width:46%;max-width:720px;opacity:.06;pointer-events:none;}
+.hero-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:64px;align-items:center;padding-top:56px;padding-bottom:96px;}
+.hero-tag{display:inline-block;background:var(--ol);color:var(--ar);padding:9px 16px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;}
+.hero .line{background:var(--oll);margin:44px 0 28px;}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:600;line-height:1.02;letter-spacing:.04em;text-transform:uppercase;}
+.hero h1 .hl{color:var(--oll);}
+.hero p{margin-top:32px;max-width:520px;font-size:17px;font-weight:300;line-height:1.7;color:var(--soft);}
+.hero-actions{margin-top:44px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.hero-visual{position:relative;}
+.hero-visual .foto{width:100%;aspect-ratio:4/5;max-height:640px;background-size:cover;background-position:center;filter:grayscale(.85) sepia(.35) contrast(1.05);}
+.hero-visual .sin-foto{width:100%;aspect-ratio:4/5;max-height:640px;display:flex;align-items:center;justify-content:center;background:var(--grd);}
+.hero-visual .sin-foto img{width:70%;opacity:.12;}
+.hero-visual .etiqueta{position:absolute;left:-1px;bottom:32px;background:var(--ar);color:var(--gr);padding:14px 20px;font-size:11px;font-weight:600;letter-spacing:var(--track);text-transform:uppercase;}
+.scroll-hint{position:absolute;right:28px;bottom:40px;writing-mode:vertical-rl;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#8f8983;}
+@media(max-width:700px){ .wrap{padding:0 22px;} .hero-grid{gap:44px;padding-top:24px;padding-bottom:64px;} .scroll-hint{display:none;} }
+
+/* ENFOQUE (Quiénes somos) */
+.enfoque{background:var(--ar);color:var(--gr);padding:120px 0;}
+.enfoque .big{font-size:clamp(28px,4vw,50px);font-weight:600;line-height:1.18;letter-spacing:.05em;text-transform:uppercase;}
+.enfoque .cols{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px;}
+.enfoque .cols p{font-size:16px;font-weight:300;line-height:1.8;color:#5a5653;}
+
+/* SERVICIOS */
+.servicios{background:var(--gr);}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:100px;padding-bottom:48px;}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;background:var(--grd);}
+.svc{position:relative;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;background:linear-gradient(180deg,#46433f 0%,#2b2929 100%);background-size:cover;background-position:center;}
+.svc-wm{position:absolute;top:36px;right:-30px;width:220px;opacity:.08;}
+.svc .num{align-self:flex-start;border:1px solid var(--oll);color:var(--oll);padding:5px 11px;font-size:11px;font-weight:600;letter-spacing:.2em;}
+.svc h3{margin-top:20px;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;}
+.svc p{margin-top:14px;max-width:340px;font-size:14px;font-weight:300;line-height:1.7;color:#e3dcd3;}
+.svc .more{margin-top:24px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;}
+.svc .more:hover{color:var(--oll);}
+@media(max-width:700px){ .sec-head{padding-top:72px;} .svc{min-height:380px;padding:32px 26px;} }
+
+/* EQUIPO */
+.equipo{background:var(--ar);color:var(--gr);padding:120px 0;}
+.team-grid{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;}
+.tfoto{width:100%;aspect-ratio:3/4;background-size:cover;background-position:50% 25%;filter:grayscale(.85) sepia(.35) contrast(1.05);}
+.tfoto.vacia{display:flex;align-items:center;justify-content:center;background:#e9e1d7;filter:none;}
+.tfoto.vacia span{font-size:40px;font-weight:600;letter-spacing:.1em;color:var(--ol);}
+.tline{width:32px;height:2px;background:var(--ol);margin:24px 0 16px;}
+.tmember h3{font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+.tmember .role{margin:6px 0 14px;font-size:13px;font-weight:300;color:var(--muted);}
+.tmember .mp{display:inline-block;border:1px solid var(--ol);color:var(--ol);padding:5px 11px;font-size:11px;font-weight:500;letter-spacing:.18em;}
+.tcontact{margin-top:18px;}
+.tcbtn{font-family:inherit;font-size:11px;font-weight:600;letter-spacing:var(--track);text-transform:uppercase;background:var(--gr);color:var(--ar);border:0;padding:12px 20px;cursor:pointer;}
+.tcbtn:hover{background:var(--ol);}
+.tcopts{display:none;flex-direction:column;gap:8px;margin-top:10px;}
+.tcopts.open{display:flex;}
+.tcopt{display:block;text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;border:1px solid var(--gr);}
+.tcopt.wa{background:var(--ol);border-color:var(--ol);color:var(--ar);}
+
+/* CTA */
+.cta{position:relative;background:var(--ol);overflow:hidden;text-align:center;}
+.cta-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:620px;max-width:90%;opacity:.1;pointer-events:none;}
+.cta-in{position:relative;max-width:760px;margin:0 auto;padding:130px 40px;}
+.cta-tag{display:inline-block;background:var(--gr);color:var(--ar);padding:9px 16px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;}
+.cta h2{margin-top:36px;font-size:clamp(34px,5.4vw,68px);font-weight:600;line-height:1.08;letter-spacing:.05em;text-transform:uppercase;color:var(--ar);}
+.cta p{margin:28px auto 0;max-width:520px;font-size:16px;font-weight:300;line-height:1.7;color:#efe8da;}
+.cta .btn{margin-top:40px;}
+@media(max-width:700px){ .cta-in{padding:90px 22px;} }
+
+/* UBICACIÓN */
+.ubicacion{background:var(--ar);color:var(--gr);padding:110px 0;}
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:56px;align-items:center;}
+.addr{font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;}
+.city{margin-top:10px;font-size:15px;font-weight:300;color:var(--muted);}
+.loc-map{width:100%;aspect-ratio:4/3;border:1px solid #d9cfc3;display:block;filter:grayscale(.6) sepia(.15);}
+
+/* FOOTER */
+.footer{background:var(--gr);border-top:3px solid var(--ol);}
+.footer-in{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-top:44px;padding-bottom:44px;}
+.footer-in img{width:92px;height:auto;}
+.footer-dir{font-size:12px;letter-spacing:.12em;color:var(--soft);}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;}
+.footer-links a:hover{color:var(--oll);}
+.footer-links .dim{color:#8f8983;}
+.footer-copy{border-top:1px solid #4a4746;padding-top:18px;padding-bottom:24px;font-size:11px;letter-spacing:.1em;color:#8f8983;}
+</style>
 </head>
 <body>
-  <nav class="nav">
-    <a href="#top" class="nav-brand"><img class="iso" src="${logoSrc}" alt="">Kine House</a>
+
+<header class="hero" id="top">
+  <img class="hero-wm" src="${ISO_CLARO}" alt="" aria-hidden="true">
+  <nav class="wrap nav" aria-label="Principal">
+    <a href="#top" class="nav-logo"><img src="${LOGO_CLARO}" alt="Kine House, Rehabilitación y Movimiento"></a>
     <div class="nav-right">
-      ${se.visible===false?'':'<a href="#servicios" class="nav-link hs">Servicios</a>'}
-      <a href="/staff" class="nav-link hs">Equipo</a>
-      <a href="/" class="nav-cta">Agendar turno</a>
+      ${se.visible===false?'':'<a href="#servicios" class="nav-link">Servicios</a>'}
+      ${eq.visible===false?'':'<a href="#equipo" class="nav-link">Equipo</a>'}
+      ${ub.visible===false?'':'<a href="#ubicacion" class="nav-link">Ubicación</a>'}
+      <a href="/" class="nav-cta">Reservar turno</a>
     </div>
   </nav>
-
-  <header class="hero" id="top">
-    <div class="hero-photo">${heroHas?'':`<div class="hero-ph"><img src="${logoSrc}" alt=""><span>Foto del centro</span></div>`}</div>
-    <div class="hero-overlay"></div>
-    <div class="wrap hero-content">
-      <span class="tag light"><span class="dot"></span> ${esc(h.tag)}</span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-tag">${esc(h.tag)}</span>
+      <div class="line"></div>
       <h1>${esc(h.titulo)}<br><span class="hl">${esc(h.destacado)}</span></h1>
       <p>${esc(h.sub)}</p>
       <div class="hero-actions">
-        <a href="/" class="btn btn-primary">Agendar un turno →</a>
-        ${se.visible===false?'':'<a href="#servicios" class="btn btn-light">Ver servicios</a>'}
+        <a href="/" class="btn btn-ol">Reservar turno</a>
+        ${no.visible===false?'':'<a href="#enfoque" class="link-line">Conocé el centro</a>'}
       </div>
     </div>
-  </header>
-${secServicios}
+    <div class="hero-visual">
+      ${heroHas ? `<div class="foto" style="background-image:url(/media/hero);" role="img" aria-label="Kine House"></div>` : `<div class="sin-foto"><img src="${ISO_CLARO}" alt=""></div>`}
+      <div class="etiqueta">De la camilla al gimnasio</div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Deslizá</div>
+</header>
 ${secNosotros}
+${secServicios}
 ${secEquipo}
-  <section class="section"${fondoCta ? fondoCta.replace('style="','style="padding-top:58px;') : ' style="padding-top:0;"'} id="agendar">
-    <div class="wrap">
-      <div class="close">
-        <div class="close-cta">
-          <span class="blob"></span>
-          <h2>${esc(ct.titulo)}</h2>
-          <p>${esc(ct.sub)}</p>
-          <a href="/" class="btn btn-primary">Agendar un turno →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="cta" id="agendar">
+  <img class="cta-wm" src="${ISO_CLARO}" alt="" aria-hidden="true">
+  <div class="cta-in">
+    <span class="cta-tag">Turnos online</span>
+    <h2>${esc(ct.titulo)}</h2>
+    <p>${esc(ct.sub)}</p>
+    <a href="/" class="btn btn-gr">Reservar turno</a>
+  </div>
+</section>
 ${secUbic}
 
-  <footer class="footer"${(ub.visible!==false && ub.mapaVisible!==false) ? ' style="margin-top:0;"' : ''}>
-    <div class="wrap">
-      <div class="footer-inner">
-        <a href="#top" class="footer-brand"><img class="iso" src="${logoSrc}" alt="">Kine House</a>
-        <div class="footer-links">
-          ${se.visible===false?'':'<a href="#servicios">Servicios</a>'}
-          <a href="/">Agendar turno</a>
-          <a href="/staff">Acceso equipo</a>
-          ${ub.visible===false?'':`<a href="${esc(ub.maps)}" target="_blank" rel="noopener noreferrer">Ubicación</a>`}
-        </div>
-      </div>
-      <div class="footer-copy">
-        <span>© <span id="yr"></span> Kine House · Rehabilitación &amp; Movimiento</span>
-        <span>${esc(ub.direccion)}, ${esc(ub.ciudad)}</span>
-      </div>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a href="#top"><img src="${LOGO_CLARO}" alt="Kine House"></a>
+    <div class="footer-dir">${esc(ub.direccion)} · ${esc(ub.ciudad)}</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/kinehouse__" target="_blank" rel="noopener noreferrer">@kinehouse__</a>
+      <a href="/">Turnos online</a>
+      <a href="/staff" class="dim">Acceso equipo</a>
     </div>
-  </footer>
-  <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
-    function toggleContacto(i){
-      var el = document.getElementById('tcopts-'+i);
-      var abierto = el.classList.contains('open');
-      var todos = document.querySelectorAll('.tcopts');
-      for (var k=0;k<todos.length;k++) todos[k].classList.remove('open');
-      if(!abierto) el.classList.add('open');
-    }
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(()=>{}); }); }
-  </script>
+  </div>
+  <div class="wrap footer-copy">© <span id="yr"></span> Kine House · Rehabilitación &amp; Movimiento</div>
+</footer>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+function toggleContacto(i){
+  var el = document.getElementById('tcopts-'+i);
+  var abierto = el.classList.contains('open');
+  var todos = document.querySelectorAll('.tcopts');
+  for (var k=0;k<todos.length;k++) todos[k].classList.remove('open');
+  if(!abierto) el.classList.add('open');
+}
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(()=>{}); }); }
+</script>
 </body>
 </html>`;
 }
