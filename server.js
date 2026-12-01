@@ -853,114 +853,17 @@ function logoSrcDe(){ return hasMedia('logo') ? '/media/logo' : '/03%20KINE%20IS
 
 // ─── RENDER DE LA LANDING DESDE LA CONFIG ────────────────────────────────────
 function renderLanding(cfg){
-  // Estética Kine House: Poppins, oliva #7b753f, gris #3c393a, arena #faf4f0
-  const OL = '#7b753f', OLL = '#A39C5E', GR = '#3c393a', AR = '#faf4f0';
-  const LOGO_CLARO = 'data:image/png;base64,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';
-  const ISO_CLARO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAC7AQMAAAA0ZWIgAAAABlBMVEUAAAD69PDQWZlsAAAAAXRSTlMAQObYZgAAAspJREFUeNrtmEGumzAQhn87KLCIGpZZVCpHyAEilaPkKKz6jlUU9SBUvYC7oxJiusAGG89MnrJr9djkoe+NPfk8HlsBPp7/9zHfklebvH0ynQyvuMuwRy3CA3AS4Wn3btMpkWYUP0RvNAiRBwBJRjH87Odl4X0Nj4fy7r4DP24wPRd5jOIzeEk+dtCHFOxyERG9EREXeQx/cI7OREQlUeRoi6wBUJrRBhsAM5QymSTYapVHRORKIhrzSAMATptzEKBdqo+HhZbPmYgIQkIIgrhh61zQBptckId3XpAFtjIfuUzLYbE3rNlet8iLtzfEWyrA+16jL2cL4NCtezfaxqucZTLCOudXFyKvAKqdoCrAnhF09PDAlni3wBNr777AayivRNBlrazBC9qypRmAjaYc9pPapT5MntKmjSmvywqLfO8ViXDKVtputma+EtK+lUGuvJI5Rwm2+RbbYKfMaZj9l87Zc0VLRL/Id65tVWgOkQWzxdZhK2gSWHse1qygKHLUoNOgmtCgwR6CoSCINcQL0hMqckElZZGTNuyIVyU4DQ4afEAxVCa6KDVUdfKwVLcynLWvMjWNDMe2lrN15ORsf3OFbVdBhQwf/BIs05Q0y3NWXIezQRC39a0iKMCp4U4zu10EGilb5+8kbLaO7X8e/owawx9jTBvDB3veW/0iUBIRnZcM2C1I/AmxwFnr1BPfV6Pvmftb4DiGRs9ANz3pQ4y/eD0rqRKeDltIsOP6g9U6X/zfRt4OjD8Lxd+7mhQr18Z9sX6lYbCnlo27eCFFcv7e1297xl/ab7uX23irnQ6NAKenR0ctQK4401OweOlYZuSmx7J5/bTvtEvETRt21u4mXwTIFOfuPlR12lfpecjIjSI7AHbQhnXKpdCMAsz97Ye9CdBl/vaX30Yb9izAvF3b3XJVQuTir9dqSPqZogNg3cePUv/y8xc2oTrWeiBe4QAAAABJRU5ErkJggg==';
-  const heroHas = hasMedia('hero');
-
-  const h = cfg.hero||{}, se=cfg.servicios||{}, no=cfg.nosotros||{}, eq=cfg.equipo||{}, ub=cfg.ubicacion||{}, ct=cfg.cta||{};
-  const sinEmoji = s => String(s==null?'':s).replace(/\p{Extended_Pictographic}\uFE0F?\s?/gu,'').trim();
-
-  const servItems = (se.items||[]).map((it,i)=>{
-    const foto = hasMedia('servicio-'+i) ? ` style="background-image:linear-gradient(180deg,rgba(40,38,38,0) 25%,rgba(40,38,38,.92) 100%),url(/media/servicio-${i});"` : '';
-    return `
-    <article class="svc${foto?' has-foto':''}"${foto}>
-      ${foto?'':`<img class="svc-wm" src="${ISO_CLARO}" alt="" aria-hidden="true">`}
-      <span class="num">${String(i+1).padStart(2,'0')}</span>
-      <h3>${esc(sinEmoji(it.nombre))}</h3>
-      <p>${esc(it.desc)}</p>
-      <a href="/" class="more">Reservar turno →</a>
-    </article>`;
-  }).join('');
-
-  const msgWaBase = (typeof eq.mensajeWa === 'string' && eq.mensajeWa.trim()) ? eq.mensajeWa : DEFAULT_WEB.equipo.mensajeWa;
-  const teamItems = (eq.items||[]).map((m,i)=>{
-    const tel = String(m.tel||'').replace(/[^\d]/g,'');
-    const msgWa = msgWaBase.replace(/\{nombre\}/g, String(m.nombre||'').trim());
-    const waHref = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(msgWa);
-    const contacto = tel ? `
-      <div class="tcontact">
-        <button type="button" class="tcbtn" onclick="toggleContacto(${i})">Contactar</button>
-        <div class="tcopts" id="tcopts-${i}">
-          <a href="tel:+${tel}" class="tcopt">Llamar</a>
-          <a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" class="tcopt wa">WhatsApp</a>
-        </div>
-      </div>` : '';
-    const foto = hasMedia('equipo-'+i)
-      ? `<div class="tfoto" style="background-image:url(/media/equipo-${i});" role="img" aria-label="${esc(m.nombre)}"></div>`
-      : `<div class="tfoto vacia"><span>${esc(m.iniciales)}</span></div>`;
-    return `
-    <div class="tmember">
-      ${foto}
-      <div class="tline"></div>
-      <h3>${esc(m.nombre)}</h3>
-      <div class="role">${esc(m.rol)}</div>
-      <span class="mp">${esc(m.mp)}</span>
-      ${contacto}
-    </div>`;
-  }).join('');
-
-  const secServicios = se.visible===false ? '' : `
-<section class="servicios" id="servicios">
-  <div class="wrap sec-head">
-    <div>
-      <div class="kicker light">Qué hacemos</div>
-      <h2 class="title">${esc(se.titulo)}</h2>
-    </div>
-    <p class="sub light">${esc(se.sub)}</p>
-  </div>
-  <div class="svc-grid">${servItems}</div>
-</section>`;
-
-  const secNosotros = no.visible===false ? '' : `
-<section class="enfoque" id="enfoque">
-  <div class="wrap narrow">
-    <div class="kicker">Quiénes somos</div>
-    <div class="line"></div>
-    <h2 class="big">${esc(no.titulo)}</h2>
-    <div class="cols">
-      <p>${esc(no.p1)}</p>
-      <p>${esc(no.p2)}</p>
-    </div>
-  </div>
-</section>`;
-
-  const secEquipo = eq.visible===false ? '' : `
-<section class="equipo" id="equipo">
-  <div class="wrap narrow">
-    <div class="center">
-      <div class="kicker">Nuestro equipo</div>
-      <div class="line mid"></div>
-      <h2 class="title">${esc(eq.titulo)}</h2>
-    </div>
-    <div class="team-grid">${teamItems}</div>
-  </div>
-</section>`;
-
-  const mapaHTML = (ub.visible===false || ub.mapaVisible===false) ? '' : `
-    <iframe class="loc-map" src="${esc(mapaEmbedSrc(ub))}" title="Ubicación de Kine House" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
-  const secUbic = ub.visible===false ? '' : `
-<section class="ubicacion" id="ubicacion">
-  <div class="wrap narrow loc">
-    <div>
-      <div class="kicker">Ubicación</div>
-      <div class="line"></div>
-      <h2 class="addr">${esc(ub.direccion)}</h2>
-      <div class="city">${esc(ub.ciudad)}</div>
-      <a href="${esc(ub.maps)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Cómo llegar ↗</a>
-    </div>
-    ${mapaHTML}
-  </div>
-</section>`;
-
+  // Página de inicio Kine House: réplica del boceto aprobado (colores y fotos de marca).
+  // Las fotos están en public/ (kh-*.jpg). Dirección y mapa salen del panel (/admin-web).
+  const ub = Object.assign({}, DEFAULT_WEB.ubicacion, cfg.ubicacion || {});
+  const ISO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAC7AQMAAAA0ZWIgAAAABlBMVEUAAAD69PDQWZlsAAAAAXRSTlMAQObYZgAAAspJREFUeNrtmEGumzAQhn87KLCIGpZZVCpHyAEilaPkKKz6jlUU9SBUvYC7oxJiusAGG89MnrJr9djkoe+NPfk8HlsBPp7/9zHfklebvH0ynQyvuMuwRy3CA3AS4Wn3btMpkWYUP0RvNAiRBwBJRjH87Odl4X0Nj4fy7r4DP24wPRd5jOIzeEk+dtCHFOxyERG9EREXeQx/cI7OREQlUeRoi6wBUJrRBhsAM5QymSTYapVHRORKIhrzSAMATptzEKBdqo+HhZbPmYgIQkIIgrhh61zQBptckId3XpAFtjIfuUzLYbE3rNlet8iLtzfEWyrA+16jL2cL4NCtezfaxqucZTLCOudXFyKvAKqdoCrAnhF09PDAlni3wBNr777AayivRNBlrazBC9qypRmAjaYc9pPapT5MntKmjSmvywqLfO8ViXDKVtputma+EtK+lUGuvJI5Rwm2+RbbYKfMaZj9l87Zc0VLRL/Id65tVWgOkQWzxdZhK2gSWHse1qygKHLUoNOgmtCgwR6CoSCINcQL0hMqckElZZGTNuyIVyU4DQ4afEAxVCa6KDVUdfKwVLcynLWvMjWNDMe2lrN15ORsf3OFbVdBhQwf/BIs05Q0y3NWXIezQRC39a0iKMCp4U4zu10EGilb5+8kbLaO7X8e/owawx9jTBvDB3veW/0iUBIRnZcM2C1I/AmxwFnr1BPfV6Pvmftb4DiGRs9ANz3pQ4y/eD0rqRKeDltIsOP6g9U6X/zfRt4OjD8Lxd+7mhQr18Z9sX6lYbCnlo27eCFFcv7e1297xl/ab7uX23irnQ6NAKenR0ctQK4401OweOlYZuSmx7J5/bTvtEvETRt21u4mXwTIFOfuPlR12lfpecjIjSI7AHbQhnXKpdCMAsz97Ye9CdBl/vaX30Yb9izAvF3b3XJVQuTir9dqSPqZogNg3cePUv/y8xc2oTrWeiBe4QAAAABJRU5ErkJggg==';
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="${GR}">
+<meta name="theme-color" content="#3c393a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kine House">
@@ -971,193 +874,170 @@ function renderLanding(cfg){
 <meta property="og:title" content="Kine House">
 <meta property="og:description" content="Centro de Kinesiología y Fisioterapia · Readaptación Física en Salta">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
 <style>
-:root{--ol:${OL};--oll:${OLL};--gr:${GR};--ar:${AR};--grd:#2e2c2c;--muted:#6a6562;--soft:#d6cfc7;--track:.2em;}
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{font-family:'Poppins',sans-serif;background:var(--gr);color:var(--ar);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-a{color:inherit;text-decoration:none;} img{max-width:100%;display:block;}
-.wrap{max-width:1280px;margin:0 auto;padding:0 40px;}
-.wrap.narrow{max-width:1120px;}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ol);}
-.kicker.light{color:var(--oll);}
-.line{width:56px;height:3px;background:var(--ol);margin:22px 0 28px;}
-.line.mid{margin:22px auto 28px;}
-.title{font-size:clamp(28px,3.4vw,42px);font-weight:600;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;margin-top:16px;}
-.center .title{margin-top:0;}
-.sub{font-size:15px;font-weight:300;line-height:1.7;color:var(--muted);max-width:420px;}
-.sub.light{color:var(--soft);}
-.center{text-align:center;}
-.btn{display:inline-block;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:var(--track);text-transform:uppercase;padding:18px 32px;border:0;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
-.btn-ol{background:var(--ol);color:var(--ar);}
-.btn-ol:hover{background:var(--ar);color:var(--gr);}
-.btn-gr{background:var(--gr);color:var(--ar);}
-.btn-gr:hover{background:var(--ar);color:var(--gr);}
-.btn-outline{border:1px solid var(--gr);color:var(--gr);padding:15px 26px;margin-top:36px;}
-.btn-outline:hover{background:var(--gr);color:var(--ar);}
-.link-line{display:inline-block;padding:8px 0;border-bottom:1px solid var(--oll);font-size:12px;font-weight:500;letter-spacing:var(--track);text-transform:uppercase;}
-.link-line:hover{color:var(--oll);}
-
-/* NAV */
-.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;}
-.nav-logo img{width:118px;height:auto;}
-.nav-right{display:flex;align-items:center;gap:36px;flex-wrap:wrap;}
-.nav-link{font-size:12px;font-weight:500;letter-spacing:var(--track);text-transform:uppercase;color:#e6dfd6;}
-.nav-link:hover{color:var(--oll);}
-.nav-cta{background:var(--ar);color:var(--gr);padding:14px 24px;font-size:12px;font-weight:600;letter-spacing:var(--track);text-transform:uppercase;}
-.nav-cta:hover{background:var(--ol);color:var(--ar);}
-@media(max-width:700px){ .nav-link{display:none;} .nav-logo img{width:96px;} }
-
-/* HERO */
-.hero{position:relative;background:var(--gr);overflow:hidden;}
-.hero-wm{position:absolute;right:-6%;bottom:-12%;width:46%;max-width:720px;opacity:.06;pointer-events:none;}
-.hero-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:64px;align-items:center;padding-top:56px;padding-bottom:96px;}
-.hero-tag{display:inline-block;background:var(--ol);color:var(--ar);padding:9px 16px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;}
-.hero .line{background:var(--oll);margin:44px 0 28px;}
-.hero h1{font-size:clamp(44px,7vw,92px);font-weight:600;line-height:1.02;letter-spacing:.04em;text-transform:uppercase;}
-.hero h1 .hl{color:var(--oll);}
-.hero p{margin-top:32px;max-width:520px;font-size:17px;font-weight:300;line-height:1.7;color:var(--soft);}
-.hero-actions{margin-top:44px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
-.hero-visual{position:relative;}
-.hero-visual .foto{width:100%;aspect-ratio:4/5;max-height:640px;background-size:cover;background-position:center;filter:grayscale(.85) sepia(.35) contrast(1.05);}
-.hero-visual .sin-foto{width:100%;aspect-ratio:4/5;max-height:640px;display:flex;align-items:center;justify-content:center;background:var(--grd);}
-.hero-visual .sin-foto img{width:70%;opacity:.12;}
-.hero-visual .etiqueta{position:absolute;left:-1px;bottom:32px;background:var(--ar);color:var(--gr);padding:14px 20px;font-size:11px;font-weight:600;letter-spacing:var(--track);text-transform:uppercase;}
-.scroll-hint{position:absolute;right:28px;bottom:40px;writing-mode:vertical-rl;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#8f8983;}
-@media(max-width:700px){ .wrap{padding:0 22px;} .hero-grid{gap:44px;padding-top:24px;padding-bottom:64px;} .scroll-hint{display:none;} }
-
-/* ENFOQUE (Quiénes somos) */
-.enfoque{background:var(--ar);color:var(--gr);padding:120px 0;}
-.enfoque .big{font-size:clamp(28px,4vw,50px);font-weight:600;line-height:1.18;letter-spacing:.05em;text-transform:uppercase;}
-.enfoque .cols{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px;}
-.enfoque .cols p{font-size:16px;font-weight:300;line-height:1.8;color:#5a5653;}
-
-/* SERVICIOS */
-.servicios{background:var(--gr);}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:100px;padding-bottom:48px;}
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;background:var(--grd);}
-.svc{position:relative;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;background:linear-gradient(180deg,#46433f 0%,#2b2929 100%);background-size:cover;background-position:center;}
-.svc-wm{position:absolute;top:36px;right:-30px;width:220px;opacity:.08;}
-.svc .num{align-self:flex-start;border:1px solid var(--oll);color:var(--oll);padding:5px 11px;font-size:11px;font-weight:600;letter-spacing:.2em;}
-.svc h3{margin-top:20px;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;}
-.svc p{margin-top:14px;max-width:340px;font-size:14px;font-weight:300;line-height:1.7;color:#e3dcd3;}
-.svc .more{margin-top:24px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;}
-.svc .more:hover{color:var(--oll);}
-@media(max-width:700px){ .sec-head{padding-top:72px;} .svc{min-height:380px;padding:32px 26px;} }
-
-/* EQUIPO */
-.equipo{background:var(--ar);color:var(--gr);padding:120px 0;}
-.team-grid{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;}
-.tfoto{width:100%;aspect-ratio:3/4;background-size:cover;background-position:50% 25%;filter:grayscale(.85) sepia(.35) contrast(1.05);}
-.tfoto.vacia{display:flex;align-items:center;justify-content:center;background:#e9e1d7;filter:none;}
-.tfoto.vacia span{font-size:40px;font-weight:600;letter-spacing:.1em;color:var(--ol);}
-.tline{width:32px;height:2px;background:var(--ol);margin:24px 0 16px;}
-.tmember h3{font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
-.tmember .role{margin:6px 0 14px;font-size:13px;font-weight:300;color:var(--muted);}
-.tmember .mp{display:inline-block;border:1px solid var(--ol);color:var(--ol);padding:5px 11px;font-size:11px;font-weight:500;letter-spacing:.18em;}
-.tcontact{margin-top:18px;}
-.tcbtn{font-family:inherit;font-size:11px;font-weight:600;letter-spacing:var(--track);text-transform:uppercase;background:var(--gr);color:var(--ar);border:0;padding:12px 20px;cursor:pointer;}
-.tcbtn:hover{background:var(--ol);}
-.tcopts{display:none;flex-direction:column;gap:8px;margin-top:10px;}
-.tcopts.open{display:flex;}
-.tcopt{display:block;text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;border:1px solid var(--gr);}
-.tcopt.wa{background:var(--ol);border-color:var(--ol);color:var(--ar);}
-
-/* CTA */
-.cta{position:relative;background:var(--ol);overflow:hidden;text-align:center;}
-.cta-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:620px;max-width:90%;opacity:.1;pointer-events:none;}
-.cta-in{position:relative;max-width:760px;margin:0 auto;padding:130px 40px;}
-.cta-tag{display:inline-block;background:var(--gr);color:var(--ar);padding:9px 16px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;}
-.cta h2{margin-top:36px;font-size:clamp(34px,5.4vw,68px);font-weight:600;line-height:1.08;letter-spacing:.05em;text-transform:uppercase;color:var(--ar);}
-.cta p{margin:28px auto 0;max-width:520px;font-size:16px;font-weight:300;line-height:1.7;color:#efe8da;}
-.cta .btn{margin-top:40px;}
-@media(max-width:700px){ .cta-in{padding:90px 22px;} }
-
-/* UBICACIÓN */
-.ubicacion{background:var(--ar);color:var(--gr);padding:110px 0;}
-.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:56px;align-items:center;}
-.addr{font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;}
-.city{margin-top:10px;font-size:15px;font-weight:300;color:var(--muted);}
-.loc-map{width:100%;aspect-ratio:4/3;border:1px solid #d9cfc3;display:block;filter:grayscale(.6) sepia(.15);}
-
-/* FOOTER */
-.footer{background:var(--gr);border-top:3px solid var(--ol);}
-.footer-in{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-top:44px;padding-bottom:44px;}
-.footer-in img{width:92px;height:auto;}
-.footer-dir{font-size:12px;letter-spacing:.12em;color:var(--soft);}
-.footer-links{display:flex;gap:28px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;}
-.footer-links a:hover{color:var(--oll);}
-.footer-links .dim{color:#8f8983;}
-.footer-copy{border-top:1px solid #4a4746;padding-top:18px;padding-bottom:24px;font-size:11px;letter-spacing:.1em;color:#8f8983;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#3c393a;-webkit-font-smoothing:antialiased}
+a{color:#faf4f0}a:hover{color:#A39C5E}
+img{max-width:100%}
+@media(max-width:700px){ nav[aria-label="Principal"] > a:not(:last-child){display:none} }
 </style>
 </head>
 <body>
+<div style="font-family: 'Poppins', sans-serif; color: #faf4f0; background: #3c393a; width: 100%; overflow: hidden">
 
-<header class="hero" id="top">
-  <img class="hero-wm" src="${ISO_CLARO}" alt="" aria-hidden="true">
-  <nav class="wrap nav" aria-label="Principal">
-    <a href="#top" class="nav-logo"><img src="${LOGO_CLARO}" alt="Kine House, Rehabilitación y Movimiento"></a>
-    <div class="nav-right">
-      ${se.visible===false?'':'<a href="#servicios" class="nav-link">Servicios</a>'}
-      ${eq.visible===false?'':'<a href="#equipo" class="nav-link">Equipo</a>'}
-      ${ub.visible===false?'':'<a href="#ubicacion" class="nav-link">Ubicación</a>'}
-      <a href="/" class="nav-cta">Reservar turno</a>
-    </div>
-  </nav>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="hero-tag">${esc(h.tag)}</span>
-      <div class="line"></div>
-      <h1>${esc(h.titulo)}<br><span class="hl">${esc(h.destacado)}</span></h1>
-      <p>${esc(h.sub)}</p>
-      <div class="hero-actions">
-        <a href="/" class="btn btn-ol">Reservar turno</a>
-        ${no.visible===false?'':'<a href="#enfoque" class="link-line">Conocé el centro</a>'}
+  <!-- HERO -->
+  <section style="position: relative; background: #3c393a; overflow: hidden">
+    <img src="${ISO}" alt="" aria-hidden="true" style="position: absolute; right: -6%; bottom: -12%; width: 46%; max-width: 720px; opacity: 0.06; pointer-events: none">
+    <header style="position: relative; max-width: 1280px; margin: 0 auto; padding: 28px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <img src="/kh-logo.png" alt="Kine House, Rehabilitación y Movimiento" style="width: 118px; height: auto; display: block">
+      <nav aria-label="Principal" style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap">
+        <a href="#servicios" style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: #e6dfd6">Servicios</a>
+        <a href="#equipo" style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: #e6dfd6">Equipo</a>
+        <a href="#ubicacion" style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: #e6dfd6">Ubicación</a>
+        <a href="/" style="display: inline-block; background: #faf4f0; color: #3c393a; padding: 14px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none">Reservar turno</a>
+      </nav>
+    </header>
+
+    <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 56px 40px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px; align-items: center">
+      <div>
+        <div style="display: inline-block; background: #7b753f; color: #faf4f0; padding: 9px 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase">Salta · Kinesiología &amp; Fisioterapia</div>
+        <div style="width: 56px; height: 3px; background: #A39C5E; margin: 44px 0 28px"></div>
+        <h1 style="margin: 0; font-size: clamp(48px, 7vw, 92px); font-weight: 600; line-height: 1.02; letter-spacing: 0.04em; text-transform: uppercase; color: #faf4f0">Volvé a<br><span style="color: #A39C5E">moverte.</span></h1>
+        <p style="margin: 32px 0 0; max-width: 520px; font-size: 17px; font-weight: 300; line-height: 1.7; color: #d6cfc7">Kinesiología, fisioterapia y readaptación física en Salta. Tratamientos personalizados para recuperarte de una lesión y volver a rendir.</p>
+        <div style="margin-top: 44px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+          <a href="/" style="display: inline-block; background: #7b753f; color: #faf4f0; padding: 18px 32px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none">Reservar turno</a>
+          <a href="#enfoque" style="display: inline-block; padding: 8px 0; border-bottom: 1px solid #A39C5E; color: #faf4f0; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none">Conocé el centro</a>
+        </div>
+      </div>
+      <div style="position: relative">
+        <img src="/kh-hero.jpg" alt="Paciente entrenando con barra en el gimnasio de Kine House" style="display: block; width: 100%; aspect-ratio: 938 / 1021; object-fit: cover">
+        <div style="position: absolute; left: -1px; bottom: 32px; background: #faf4f0; color: #3c393a; padding: 14px 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">De la camilla al gimnasio</div>
       </div>
     </div>
-    <div class="hero-visual">
-      ${heroHas ? `<div class="foto" style="background-image:url(/media/hero);" role="img" aria-label="Kine House"></div>` : `<div class="sin-foto"><img src="${ISO_CLARO}" alt=""></div>`}
-      <div class="etiqueta">De la camilla al gimnasio</div>
-    </div>
-  </div>
-  <div class="scroll-hint" aria-hidden="true">Deslizá</div>
-</header>
-${secNosotros}
-${secServicios}
-${secEquipo}
-<section class="cta" id="agendar">
-  <img class="cta-wm" src="${ISO_CLARO}" alt="" aria-hidden="true">
-  <div class="cta-in">
-    <span class="cta-tag">Turnos online</span>
-    <h2>${esc(ct.titulo)}</h2>
-    <p>${esc(ct.sub)}</p>
-    <a href="/" class="btn btn-gr">Reservar turno</a>
-  </div>
-</section>
-${secUbic}
+    <div aria-hidden="true" style="position: absolute; right: 28px; bottom: 40px; writing-mode: vertical-rl; font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: #8f8983">Deslizá</div>
+  </section>
 
-<footer class="footer">
-  <div class="wrap footer-in">
-    <a href="#top"><img src="${LOGO_CLARO}" alt="Kine House"></a>
-    <div class="footer-dir">${esc(ub.direccion)} · ${esc(ub.ciudad)}</div>
-    <div class="footer-links">
-      <a href="https://instagram.com/kinehouse__" target="_blank" rel="noopener noreferrer">@kinehouse__</a>
-      <a href="/">Turnos online</a>
-      <a href="/staff" class="dim">Acceso equipo</a>
+  <!-- ENFOQUE -->
+  <section id="enfoque" style="background: #faf4f0; color: #3c393a">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 120px 40px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #7b753f">Nuestro enfoque</div>
+      <div style="width: 56px; height: 3px; background: #7b753f; margin: 22px 0 30px"></div>
+      <h2 style="margin: 0; font-size: clamp(30px, 4vw, 50px); font-weight: 600; line-height: 1.18; letter-spacing: 0.05em; text-transform: uppercase">No tratamos lesiones.<br>Acompañamos <span style="color: #7b753f">recuperaciones.</span></h2>
+      <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px">
+        <p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.8; color: #5a5653">Cada cuerpo se recupera distinto. Por eso combinamos evaluación clínica, trabajo manual y entrenamiento de readaptación en un plan hecho para vos.</p>
+        <p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.8; color: #5a5653">Un equipo de tres kinesiólogos, un mismo enfoque: que vuelvas a moverte con confianza, sin dolor y preparado para lo que viene.</p>
+      </div>
     </div>
-  </div>
-  <div class="wrap footer-copy">© <span id="yr"></span> Kine House · Rehabilitación &amp; Movimiento</div>
-</footer>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" style="background: #3c393a">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 100px 40px 48px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+      <div>
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #A39C5E">Qué hacemos</div>
+        <h2 style="margin: 16px 0 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Servicios</h2>
+      </div>
+      <p style="margin: 0; max-width: 420px; font-size: 15px; font-weight: 300; line-height: 1.7; color: #d6cfc7">Cada tratamiento arranca con una evaluación y se diseña según tus objetivos.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2px; background: #2e2c2c">
+      <article class="svc" style="min-height: 560px; background: linear-gradient(180deg, rgba(43,41,41,0) 22%, rgba(43,41,41,0.75) 48%, #2b2929 62%), url(/kh-servicio-1.jpg) top center / 100% auto no-repeat, #2b2929; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px">
+        <div style="display: inline-block; align-self: flex-start; border: 1px solid #A39C5E; color: #A39C5E; padding: 5px 11px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em">01</div>
+        <h3 style="margin: 20px 0 0; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase">Kinesiología y fisioterapia</h3>
+        <p style="margin: 14px 0 0; max-width: 340px; font-size: 14px; font-weight: 300; line-height: 1.7; color: #e3dcd3">Evaluación, terapia manual y agentes físicos para tratar el dolor y recuperar la función.</p>
+        <a href="/" style="margin-top: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none">Ver más →</a>
+      </article>
+      <article class="svc" style="min-height: 560px; background: linear-gradient(180deg, rgba(43,41,41,0) 22%, rgba(43,41,41,0.75) 48%, #2b2929 62%), url(/kh-servicio-2.jpg) top center / 100% auto no-repeat, #2b2929; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px">
+        <div style="display: inline-block; align-self: flex-start; border: 1px solid #A39C5E; color: #A39C5E; padding: 5px 11px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em">02</div>
+        <h3 style="margin: 20px 0 0; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase">Readaptación deportiva</h3>
+        <p style="margin: 14px 0 0; max-width: 340px; font-size: 14px; font-weight: 300; line-height: 1.7; color: #e3dcd3">El puente entre la lesión y la cancha: fuerza, control y gesto deportivo para volver a competir.</p>
+        <a href="/" style="margin-top: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none">Ver más →</a>
+      </article>
+      <article class="svc" style="min-height: 560px; background: linear-gradient(180deg, rgba(43,41,41,0) 22%, rgba(43,41,41,0.75) 48%, #2b2929 62%), url(/kh-servicio-3.jpg) top center / 100% auto no-repeat, #2b2929; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px">
+        <div style="display: inline-block; align-self: flex-start; border: 1px solid #A39C5E; color: #A39C5E; padding: 5px 11px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em">03</div>
+        <h3 style="margin: 20px 0 0; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase">Planes de entrenamiento</h3>
+        <p style="margin: 14px 0 0; max-width: 340px; font-size: 14px; font-weight: 300; line-height: 1.7; color: #e3dcd3">Rutinas personalizadas con seguimiento, para sostener la recuperación y mejorar el rendimiento.</p>
+        <a href="/" style="margin-top: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none">Ver más →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" style="background: #faf4f0; color: #3c393a">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 120px 40px">
+      <div style="text-align: center">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #7b753f">Nuestro equipo</div>
+        <div style="width: 56px; height: 3px; background: #7b753f; margin: 22px auto 28px"></div>
+        <h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Quiénes te acompañan</h2>
+        <p style="margin: 16px 0 0; font-size: 15px; font-weight: 300; color: #6a6562">Tres kinesiólogos, un mismo estándar de cuidado.</p>
+      </div>
+      <div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px">
+        <div>
+          <img src="/kh-equipo-1.jpg" alt="Lic. Julián Gaffet" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 25%">
+          <div style="width: 32px; height: 2px; background: #7b753f; margin: 24px 0 16px"></div>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Lic. Julián Gaffet</h3>
+          <p style="margin: 6px 0 14px; font-size: 13px; font-weight: 300; color: #6a6562">Lic. en Kinesiología y Fisioterapia</p>
+          <div style="display: inline-block; border: 1px solid #7b753f; color: #7b753f; padding: 5px 11px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em">M.P. 1321</div>
+        </div>
+        <div>
+          <img src="/kh-equipo-2.jpg" alt="Lic. Mauro Ayub" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 25%">
+          <div style="width: 32px; height: 2px; background: #7b753f; margin: 24px 0 16px"></div>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Lic. Mauro Ayub</h3>
+          <p style="margin: 6px 0 14px; font-size: 13px; font-weight: 300; color: #6a6562">Lic. en Kinesiología y Fisioterapia</p>
+          <div style="display: inline-block; border: 1px solid #7b753f; color: #7b753f; padding: 5px 11px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em">M.P. 1263</div>
+        </div>
+        <div>
+          <img src="/kh-equipo-3.jpg" alt="Lic. Esteban Videla" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 25%">
+          <div style="width: 32px; height: 2px; background: #7b753f; margin: 24px 0 16px"></div>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Lic. Esteban Videla</h3>
+          <p style="margin: 6px 0 14px; font-size: 13px; font-weight: 300; color: #6a6562">Lic. en Kinesiología y Fisioterapia</p>
+          <div style="display: inline-block; border: 1px solid #7b753f; color: #7b753f; padding: 5px 11px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em">M.P. 1337</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="turno" style="position: relative; background: #7b753f; overflow: hidden">
+    <img src="${ISO}" alt="" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 620px; max-width: 90%; opacity: 0.1; pointer-events: none">
+    <div style="position: relative; max-width: 760px; margin: 0 auto; padding: 130px 40px; text-align: center">
+      <div style="display: inline-block; background: #3c393a; color: #faf4f0; padding: 9px 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase">Turnos online</div>
+      <h2 style="margin: 36px 0 0; font-size: clamp(36px, 5.4vw, 68px); font-weight: 600; line-height: 1.08; letter-spacing: 0.05em; text-transform: uppercase; color: #faf4f0">Empezá tu<br>recuperación</h2>
+      <p style="margin: 28px auto 0; max-width: 520px; font-size: 16px; font-weight: 300; line-height: 1.7; color: #efe8da">Reservá tu turno online y elegí el profesional, el día y el horario.</p>
+      <a href="/" style="display: inline-block; margin-top: 40px; background: #3c393a; color: #faf4f0; padding: 18px 34px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none">Reservar turno</a>
+    </div>
+  </section>
+
+  <!-- UBICACION -->
+  <section id="ubicacion" style="background: #faf4f0; color: #3c393a">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 110px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 56px; align-items: center">
+      <div>
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #7b753f">Ubicación</div>
+        <div style="width: 56px; height: 3px; background: #7b753f; margin: 22px 0 28px"></div>
+        <h2 style="margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 600; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase">Cmte. Piedrabuena 820</h2>
+        <p style="margin: 10px 0 0; font-size: 15px; font-weight: 300; color: #6a6562">Grand Bourg · Salta, Argentina</p>
+        <a href="${esc(ub.maps)}" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 36px; border: 1px solid #3c393a; color: #3c393a; padding: 15px 26px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none">Cómo llegar ↗</a>
+      </div>
+      <iframe src="${esc(mapaEmbedSrc(ub))}" title="Ubicación de Kine House" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid #d9cfc3"></iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #3c393a; border-top: 3px solid #7b753f">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 44px 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap">
+      <img src="/kh-logo.png" alt="Kine House" style="width: 92px; height: auto; display: block">
+      <div style="font-size: 12px; font-weight: 400; letter-spacing: 0.12em; color: #d6cfc7">Cmte. Piedrabuena 820 · Salta, Argentina</div>
+      <div style="display: flex; gap: 28px; flex-wrap: wrap">
+        <a href="https://instagram.com/kinehouse__" target="_blank" rel="noopener noreferrer" style="font-size: 12px; letter-spacing: 0.12em; text-decoration: none">@kinehouse__</a>
+        <a href="/" style="font-size: 12px; letter-spacing: 0.12em; text-decoration: none">Turnos online</a>
+        <a href="/staff" style="font-size: 12px; letter-spacing: 0.12em; text-decoration: none; color: #8f8983">Acceso equipo</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
 <script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-function toggleContacto(i){
-  var el = document.getElementById('tcopts-'+i);
-  var abierto = el.classList.contains('open');
-  var todos = document.querySelectorAll('.tcopts');
-  for (var k=0;k<todos.length;k++) todos[k].classList.remove('open');
-  if(!abierto) el.classList.add('open');
-}
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(()=>{}); }); }
 </script>
 </body>
