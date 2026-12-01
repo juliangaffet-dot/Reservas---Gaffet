@@ -195,6 +195,121 @@
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<style id="kh-estetica">
+/* ===== Estética Kine House (igual que la página de inicio) ===== */
+:root{
+--bg:#faf4f0; --bg-2:#f1ebe4; --card:#ffffff; --ink:#3c393a; --muted:#6a6562; --line:#e6ddd2;
+--olive:#7b753f; --olive-dark:#7b753f; --olive-deep:#3c393a; --olive-soft:#f3efe3; --olive-line:#cfc8a6;
+--display:'Poppins',sans-serif; --sans:'Poppins',sans-serif; --r:0px; --r-md:0px;
+--kh-gr:#3c393a; --kh-ol:#7b753f; --kh-oll:#A39C5E; --kh-ar:#faf4f0;
+}
+body{font-family:'Poppins',sans-serif;background:var(--kh-ar);color:var(--kh-gr);}
+
+/* Encabezado */
+.hero,.hero.con-foto{background:var(--kh-gr);padding:30px 22px 52px;}
+.hero-photo,.hero-photo.on{display:block;background-image:url(/kh-hero.jpg)!important;background-size:cover;background-position:center;opacity:.22;}
+.hero-overlay,.hero-overlay.on{display:block;background:linear-gradient(90deg,var(--kh-gr) 0%,rgba(60,57,58,.85) 55%,rgba(60,57,58,.55) 100%);}
+.back{background:none;border:0;border-bottom:1px solid var(--kh-oll);border-radius:0;padding:6px 0;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--kh-ar);}
+.back:hover{background:none;color:var(--kh-oll);}
+.hero-brand{display:block;margin-top:34px;}
+.hero-logo{content:url(/kh-logo.png);mix-blend-mode:lighten;width:104px;height:auto;border-radius:0;background:none;padding:0;margin-bottom:30px;}
+.hero-titulo{font-size:clamp(34px,6vw,56px);font-weight:600;line-height:1.05;letter-spacing:.05em;text-transform:uppercase;color:var(--kh-ar);}
+.hero-titulo::before{content:"";display:block;width:56px;height:3px;background:var(--kh-oll);margin-bottom:22px;}
+.hero-sub{margin-top:14px;font-size:15px;font-weight:300;color:#d6cfc7;}
+.hero-meta{margin-top:26px;}
+.hero-badge{background:var(--kh-ol);border:0;border-radius:0;padding:9px 16px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--kh-ar);}
+.hero-badge:hover{background:var(--kh-ar);color:var(--kh-gr);}
+
+/* Etiquetas de cada paso */
+.tag{display:block;background:none;padding:0;border-radius:0;margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--kh-ol);}
+.tag .dot{display:block;width:44px;height:3px;border-radius:0;background:var(--kh-ol);margin-bottom:14px;}
+.content{padding-top:48px;}
+
+/* Profesionales */
+.prof-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--kh-ol);border-radius:0;padding:16px 20px;margin-bottom:14px;}
+.prof-card:hover{border-color:var(--line);border-left-color:var(--kh-ol);box-shadow:0 10px 24px rgba(60,57,58,.10);}
+.prof-avatar,.prof-chip-avatar{border-radius:0;background:#e9e1d7;color:var(--kh-ol);filter:grayscale(.85) sepia(.35) contrast(1.05);}
+.prof-avatar{width:60px;height:72px;}
+.prof-card:nth-child(1) .prof-avatar{background-image:url(/kh-equipo-1.jpg)!important;background-size:cover;background-position:50% 30%;filter:none;}
+.prof-card:nth-child(2) .prof-avatar{background-image:url(/kh-equipo-2.jpg)!important;background-size:cover;background-position:50% 30%;filter:none;}
+.prof-card:nth-child(3) .prof-avatar{background-image:url(/kh-equipo-3.jpg)!important;background-size:cover;background-position:50% 30%;filter:none;}
+.prof-nombre{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--kh-gr);}
+.prof-mp{background:none;border:1px solid var(--kh-ol);border-radius:0;padding:4px 10px;margin-top:8px;font-size:10.5px;font-weight:500;letter-spacing:.18em;color:var(--kh-ol);}
+.prof-card .prof-avatar{background-size:210%!important;background-position:50% 38%!important;}
+.prof-arrow{color:var(--kh-ol);}
+.prof-chip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--kh-ol);border-radius:0;}
+.prof-chip-nombre{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13.5px;}
+.prof-chip-mp{color:var(--kh-ol);letter-spacing:.12em;font-size:11.5px;}
+
+/* Semana, días y horarios */
+.week-nav button{border-radius:0;border-color:#d3cabd;}
+.week-nav button:hover{border-color:var(--kh-gr);background:#fff;}
+.week-label{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;}
+.day-card{border-radius:0;border-color:#ddd4c8;}
+.day-card:hover{border-color:var(--kh-gr);}
+.day-card.selected{background:var(--kh-gr);border-color:var(--kh-gr);box-shadow:none;}
+.day-card.selected .day-number,.day-card.selected .day-name{color:var(--kh-ar);}
+.day-name{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;}
+.day-number{font-weight:600;}
+.slots-section-title{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.slot-btn{border-radius:0;border-color:#ddd4c8;font-weight:500;}
+.slot-btn:hover:not(.full){border-color:var(--kh-gr);background:#fff;}
+.slot-btn.selected{background:var(--kh-gr);border-color:var(--kh-gr);box-shadow:none;color:var(--kh-ar);}
+.slot-btn.selected .cupos-tag{color:#d6cfc7;}
+.slot-btn.full{background:var(--bg-2);}
+.cupos-tag.ok{color:var(--kh-ol);}
+
+/* Turnos elegidos */
+.carrito-item{border-radius:0;border-left:4px solid var(--kh-ol);}
+.carrito-item-dia{font-weight:600;}
+.btn-agregar{border-radius:0;border:1px dashed #b9b29a;color:var(--kh-ol);font-size:11px;letter-spacing:.18em;text-transform:uppercase;}
+.btn-agregar:hover{background:#fff;}
+
+/* Formulario */
+.form-group label{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--kh-ol);}
+.form-group input{border-radius:0;border-color:#d3cabd;}
+.form-group input:focus{border-color:var(--kh-ol);box-shadow:none;}
+.resumen-box,.success-detail{background:#fff;border:1px solid var(--line);border-left:4px solid var(--kh-ol);border-radius:0;}
+.info-note{background:#fff;border-radius:0;border-color:var(--line);}
+.datos-guardados{background:#fff;border-radius:0;border-color:var(--line);color:var(--kh-ol);}
+.acomp-toggle{border-radius:0;}
+.acomp-toggle.active{background:#fff;border-color:var(--kh-ol);box-shadow:inset 0 0 0 1px var(--kh-ol);}
+.acomp-toggle-text strong{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;}
+.acomp-check{border-radius:0;}
+.acomp-toggle.active .acomp-check{background:var(--kh-ol);border-color:var(--kh-ol);}
+.acomp-form{border-radius:0;background:#fff;}
+.error-banner{border-radius:0;}
+
+/* Botones */
+.btn{border-radius:0;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:18px;}
+.btn-primary{background:var(--kh-ol);color:var(--kh-ar);}
+.btn-primary:hover:not(:disabled){background:var(--kh-gr);}
+.btn-primary:disabled{background:#e6dfd6;color:#9a948f;}
+.btn-ghost{background:none;border:0;border-bottom:1px solid var(--kh-ol);padding:6px 0;font-size:11px;color:var(--kh-gr);}
+.btn-ghost:hover{color:var(--kh-ol);}
+
+/* Éxito */
+.success-circle{width:56px;height:3px;border-radius:0;background:var(--kh-ol);font-size:0;margin:10px auto 28px;}
+.success-title{font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+
+/* Ubicación */
+.loc-band{background:var(--kh-ar);padding-top:70px;}
+.loc-addr{font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.loc-head .tag .dot{margin-left:auto;margin-right:auto;}
+.loc-btn{border-radius:0;border:1px solid var(--kh-gr);background:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;}
+.loc-btn:hover{background:var(--kh-gr);color:var(--kh-ar);}
+.loc-map{filter:grayscale(.6) sepia(.15);}
+
+/* Pie */
+.footer,.footer.pegado{background:var(--kh-gr);border-top:3px solid var(--kh-ol);}
+.footer-brand{font-size:0;}
+.footer-brand .iso{content:url(/kh-logo.png);width:92px;height:auto;border:0;border-radius:0;background:none;padding:0;}
+.footer-links{font-size:12px;letter-spacing:.12em;color:#d6cfc7;}
+.footer-links a:hover{color:var(--kh-oll);}
+.footer-copy{border-top-color:#4a4746;font-size:11px;letter-spacing:.1em;color:#8f8983;}
+</style>
 </head>
 <body>
   <header class="hero" id="kh-hero">
@@ -210,7 +325,7 @@
         </div>
       </div>
       <div class="hero-meta">
-        <a class="hero-badge" id="kh-maps" href="https://maps.app.goo.gl/aRSoRvJjGjk8eqDq5" target="_blank" rel="noopener noreferrer">📍 <span id="kh-direccion">Cmte. Piedrabuena 820</span></a>
+        <a class="hero-badge" id="kh-maps" href="https://maps.app.goo.gl/aRSoRvJjGjk8eqDq5" target="_blank" rel="noopener noreferrer"><span id="kh-direccion">Cmte. Piedrabuena 820</span></a>
       </div>
     </div>
   </header>
@@ -242,11 +357,11 @@
       <div id="slots-container" style="display:none;">
         <p class="tag"><span class="dot"></span> Elegí el horario</p>
         <div class="slots-section">
-          <p class="slots-section-title">☀️ Mañana</p>
+          <p class="slots-section-title">Mañana</p>
           <div class="slots-grid" id="slots-manana"></div>
         </div>
         <div class="slots-section">
-          <p class="slots-section-title">🌙 Tarde</p>
+          <p class="slots-section-title">Tarde</p>
           <div class="slots-grid" id="slots-tarde"></div>
         </div>
       </div>
@@ -267,16 +382,16 @@
       <button class="btn btn-ghost" onclick="goToStep1()">← Volver</button>
       <div class="resumen-box" id="resumen-preview"></div>
       <p class="tag"><span class="dot"></span> Tus datos</p>
-      <div class="info-note" id="kh-nota-email">📧 Recibirás una invitación en tu email con recordatorio 30 minutos antes.</div>
+      <div class="info-note" id="kh-nota-email">Recibirás una invitación en tu email con recordatorio 30 minutos antes.</div>
       <div class="datos-guardados" id="datos-guardados">
-        <span>✅ Tus datos fueron completados automáticamente</span>
+        <span>Tus datos fueron completados automáticamente</span>
         <button onclick="clearSavedData()">Cambiar</button>
       </div>
       <div class="form-group"><label for="inp-nombre">Nombre completo</label><input type="text" id="inp-nombre" placeholder="Ej: María López" oninput="validateForm()"></div>
       <div class="form-group"><label for="inp-telefono">Teléfono</label><input type="tel" id="inp-telefono" placeholder="Ej: 387 123-4567" oninput="validateForm()"></div>
       <div class="form-group"><label for="inp-email">Email</label><input type="email" id="inp-email" placeholder="Ej: maria@email.com" oninput="validateForm()"></div>
       <div class="acomp-toggle" id="acomp-toggle" onclick="toggleAcomp()">
-        <span class="acomp-toggle-icon">👥</span>
+        <span class="acomp-toggle-icon"></span>
         <div class="acomp-toggle-text">
           <strong>Agregar acompañante</strong>
           <span id="acomp-sub">Opcional — reserva 2 cupos en el mismo horario</span>
@@ -298,7 +413,7 @@
     <!-- PASO 3: éxito -->
     <div id="step3" class="step">
       <div class="success-screen">
-        <div class="success-circle">✅</div>
+        <div class="success-circle"></div>
         <div class="success-title" id="kh-exito-titulo">¡Turno confirmado!</div>
         <p class="success-sub" id="suc-nombre"></p>
         <div class="success-detail" id="suc-detail"></div>
@@ -343,7 +458,7 @@
     titulo: 'Reservar turno',
     sub: 'Centro de Kinesiología y Fisioterapia · Readaptación Física',
     labelProfesional: 'Elegí tu profesional',
-    notaEmail: '📧 Recibirás una invitación en tu email con recordatorio 30 minutos antes.',
+    notaEmail: 'Recibirás una invitación en tu email con recordatorio 30 minutos antes.',
     exitoTitulo: '¡Turno confirmado!',
     exitoNota: 'Revisá tu email — te llegará una invitación de Google Calendar con recordatorio 30 min antes.',
     direccion: 'Cmte. Piedrabuena 820',
@@ -634,7 +749,7 @@
       cuposDelDia = data.cupos || {};
       if (data.diaBloqueado) {
         document.getElementById('slots-container').style.display = 'block';
-        document.getElementById('slots-manana').innerHTML = '<span class="dia-bloqueado">🚫 No hay atención este día</span>';
+        document.getElementById('slots-manana').innerHTML = '<span class="dia-bloqueado">No hay atención este día</span>';
         document.getElementById('slots-tarde').innerHTML = '';
         return;
       }
@@ -647,7 +762,7 @@
     const manana = getSlotsManana(selectedDate);
     const tarde = getSlotsTarde(selectedDate);
     if (!manana.length && !tarde.length) {
-      document.getElementById('slots-manana').innerHTML = '<span class="dia-bloqueado">🚫 No hay atención este día</span>';
+      document.getElementById('slots-manana').innerHTML = '<span class="dia-bloqueado">No hay atención este día</span>';
       document.getElementById('slots-tarde').innerHTML = '';
       return;
     }
@@ -718,7 +833,7 @@
     carrito.forEach(function(t, i) {
       const div = document.createElement('div');
       div.className = 'carrito-item';
-      div.innerHTML = '<div class="carrito-item-info"><div class="carrito-item-dia">📅 ' + escapeHtml(t.fechaDisplay) + '</div><div class="carrito-item-hora">🕐 ' + escapeHtml(t.slot) + ' hs</div></div>' +
+      div.innerHTML = '<div class="carrito-item-info"><div class="carrito-item-dia">' + escapeHtml(t.fechaDisplay) + '</div><div class="carrito-item-hora">' + escapeHtml(t.slot) + ' hs</div></div>' +
         '<button class="carrito-item-remove" onclick="removeFromCarrito(' + i + ')" title="Quitar">✕</button>';
       lista.appendChild(div);
     });
@@ -744,8 +859,8 @@
       sub.textContent = 'Opcional — reserva 2 cupos en el mismo horario';
     }
     let resumenHTML = '';
-    carrito.forEach(t => { resumenHTML += '<div class="resumen-row">📅 ' + escapeHtml(t.fechaDisplay) + ' — ' + escapeHtml(t.slot) + ' hs</div>'; });
-    resumenHTML += '<div class="resumen-row" style="margin-top:8px;">📍 <a class="maps-link" href="' + escapeHtml(CFG.maps) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(direccionCompleta()) + ' ↗</a></div>';
+    carrito.forEach(t => { resumenHTML += '<div class="resumen-row">' + escapeHtml(t.fechaDisplay) + ' — ' + escapeHtml(t.slot) + ' hs</div>'; });
+    resumenHTML += '<div class="resumen-row" style="margin-top:8px;"><a class="maps-link" href="' + escapeHtml(CFG.maps) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(direccionCompleta()) + ' ↗</a></div>';
     document.getElementById('resumen-preview').innerHTML = resumenHTML;
     document.getElementById('error-banner').style.display = 'none';
     document.getElementById('step1').classList.remove('active');
@@ -831,9 +946,9 @@
       }
       document.getElementById('suc-nombre').textContent = nombre + (acomp ? ' + ' + acomp : '');
       let detailHTML = '';
-      carrito.forEach(t => { detailHTML += '<p>📅 ' + escapeHtml(t.fechaDisplay) + ' — 🕐 ' + escapeHtml(t.slot) + ' hs</p>'; });
-      detailHTML += '<p>📍 <a class="maps-link" href="' + escapeHtml(CFG.maps) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(direccionCompleta()) + '</a></p>';
-      if (acomp) detailHTML += '<p>👥 Acompañante: ' + escapeHtml(acomp) + '</p>';
+      carrito.forEach(t => { detailHTML += '<p>' + escapeHtml(t.fechaDisplay) + ' — ' + escapeHtml(t.slot) + ' hs</p>'; });
+      detailHTML += '<p><a class="maps-link" href="' + escapeHtml(CFG.maps) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(direccionCompleta()) + '</a></p>';
+      if (acomp) detailHTML += '<p>Acompañante: ' + escapeHtml(acomp) + '</p>';
       document.getElementById('suc-detail').innerHTML = detailHTML;
       document.getElementById('step2').classList.remove('active');
       document.getElementById('step3').classList.add('active');
@@ -841,7 +956,7 @@
     } catch(err) {
       const banner = document.getElementById('error-banner');
       banner.style.display = 'block';
-      banner.textContent = '⚠️ ' + (err.message || 'No se pudo confirmar el turno. Intentá de nuevo.');
+      banner.textContent = '' + (err.message || 'No se pudo confirmar el turno. Intentá de nuevo.');
       btn.disabled = false; btn.classList.remove('loading');
       validateForm();
     }
