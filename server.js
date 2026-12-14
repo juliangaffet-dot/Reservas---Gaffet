@@ -1124,6 +1124,120 @@ app.get('/media/:clave', (req, res) => {
   res.send(Buffer.from(row.datos, 'base64'));
 });
 
+// ─── TESTS DE PACIENTES (Örebro corto + PSFS) ────────────────────────────────
+db.exec(`
+  CREATE TABLE IF NOT EXISTS tests_pacientes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    creado TEXT DEFAULT (datetime('now','-3 hours')),
+    nombre TEXT NOT NULL,
+    telefono TEXT,
+    profesional TEXT,
+    orebro TEXT NOT NULL,          -- JSON: [r1..r10]
+    orebro_total INTEGER NOT NULL,
+    psfs TEXT NOT NULL,            -- JSON: [{actividad, valor}]
+    psfs_promedio REAL,
+    token TEXT,                    -- link de reevaluación
+    origen_id INTEGER              -- test anterior (si es reevaluación)
+  );
+`);
+
+const OREBRO_DURACION = ['0–1 semana','1–2 semanas','3–4 semanas','4–5 semanas','6–8 semanas','9–11 semanas','3–6 meses','6–9 meses','9–12 meses','Más de 1 año'];
+
+function calcularOrebro(r) {
+  // r[0] = duración (1–10). r[1..9] = 0–10. Invertidos: ítems 3, 4 y 8.
+  let total = r[0];
+  for (let i = 1; i < 10; i++) {
+    const item = i + 1;
+    total += (item === 3 || item === 4 || item === 8) ? 10 - r[i] : r[i];
+  }
+  return total;
+}
+
+const enviosPorIp = new Map();
+function limiteEnvios(req, res, next) {
+  const ip = req.headers['x-forwarded-for'] ? String(req.headers['x-forwarded-for']).split(',')[0].trim() : req.ip;
+  const ahora = Date.now();
+  const lista = (enviosPorIp.get(ip) || []).filter(t => ahora - t < 60 * 60 * 1000);
+  if (lista.length >= 10) return res.status(429).json({ error: 'Demasiados envíos. Probá más tarde.' });
+  lista.push(ahora);
+  enviosPorIp.set(ip, lista);
+  next();
+}
+
+function testParaPanel(row) {
+  return {
+    id: row.id, creado: row.creado, nombre: row.nombre, telefono: row.telefono || '',
+    profesional: row.profesional || '', orebro: JSON.parse(row.orebro), orebro_total: row.orebro_total,
+    psfs: JSON.parse(row.psfs), psfs_promedio: row.psfs_promedio, token: row.token, origen_id: row.origen_id
+  };
+}
+
+// Público: datos mínimos para precargar una reevaluación (solo nombre y actividades)
+app.get('/api/tests/reevaluacion/:token', (req, res) => {
+  const row = db.prepare('SELECT id, nombre, profesional, psfs FROM tests_pacientes WHERE token = ?').get(String(req.params.token || ''));
+  if (!row) return res.status(404).json({ error: 'Link no válido' });
+  const actividades = JSON.parse(row.psfs).map(p => p.actividad);
+  res.json({ nombre: row.nombre, profesional: row.profesional || '', actividades });
+});
+
+// Público: el paciente envía el test
+app.post('/api/tests', limiteEnvios, (req, res) => {
+  try {
+    const b = req.body || {};
+    const nombre = String(b.nombre || '').trim().slice(0, 120);
+    const telefono = String(b.telefono || '').trim().slice(0, 40);
+    const profesional = String(b.profesional || '').trim().slice(0, 40);
+    if (!nombre) return res.status(400).json({ error: 'Falta el nombre' });
+
+    const r = Array.isArray(b.orebro) ? b.orebro.map(Number) : [];
+    if (r.length !== 10) return res.status(400).json({ error: 'Faltan respuestas del Örebro' });
+    if (!(Number.isInteger(r[0]) && r[0] >= 1 && r[0] <= 10)) return res.status(400).json({ error: 'Duración inválida' });
+    for (let i = 1; i < 10; i++) {
+      if (!(Number.isInteger(r[i]) && r[i] >= 0 && r[i] <= 10)) return res.status(400).json({ error: 'Respuesta inválida en el ítem ' + (i + 1) });
+    }
+
+    const psfsIn = Array.isArray(b.psfs) ? b.psfs.slice(0, 5) : [];
+    const psfs = psfsIn
+      .map(p => ({ actividad: String((p && p.actividad) || '').trim().slice(0, 140), valor: Number(p && p.valor) }))
+      .filter(p => p.actividad && Number.isInteger(p.valor) && p.valor >= 0 && p.valor <= 10);
+    if (psfs.length === 0) return res.status(400).json({ error: 'Completá al menos una actividad de la PSFS' });
+    const psfsPromedio = Math.round((psfs.reduce((s, p) => s + p.valor, 0) / psfs.length) * 10) / 10;
+
+    let origenId = null;
+    let tel = telefono, prof = profesional;
+    if (b.reevaluacion) {
+      const prev = db.prepare('SELECT id, telefono, profesional FROM tests_pacientes WHERE token = ?').get(String(b.reevaluacion));
+      if (prev) {
+        origenId = prev.id;
+        if (!tel) tel = prev.telefono || '';
+        if (!prof) prof = prev.profesional || '';
+      }
+    }
+
+    const total = calcularOrebro(r);
+    const token = crypto.randomBytes(12).toString('hex');
+    const info = db.prepare(`INSERT INTO tests_pacientes (nombre, telefono, profesional, orebro, orebro_total, psfs, psfs_promedio, token, origen_id)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(nombre, tel, prof, JSON.stringify(r), total, JSON.stringify(psfs), psfsPromedio, token, origenId);
+
+    res.json({ ok: true, id: info.lastInsertRowid, orebro_total: total, psfs_promedio: psfsPromedio });
+  } catch (e) {
+    console.error('Error guardando test:', e.message);
+    res.status(500).json({ error: 'No se pudo guardar. Probá de nuevo.' });
+  }
+});
+
+// Panel: listado de tests
+app.get('/api/tests', authPanel, (req, res) => {
+  const rows = db.prepare('SELECT * FROM tests_pacientes ORDER BY creado DESC, id DESC').all();
+  res.json(rows.map(testParaPanel));
+});
+
+// Panel: borrar un test
+app.delete('/api/tests/:id', authPanel, (req, res) => {
+  db.prepare('DELETE FROM tests_pacientes WHERE id = ?').run(Number(req.params.id));
+  res.json({ ok: true });
+});
+
 app.get('/', (req, res) => {
   res.set('Cache-Control','no-cache');
   try { res.send(renderTurnero(getWebConfig())); }
@@ -1134,6 +1248,8 @@ app.get('/agenda', (req, res) => res.sendFile(path.join(__dirname, 'public', 'ag
 app.get('/inicio', (req, res) => { res.set('Cache-Control','no-cache'); res.send(renderLanding(getWebConfig())); });
 app.get('/admin-web', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin-web.html')));
 app.get('/staff', (req, res) => res.sendFile(path.join(__dirname, 'public', 'staff.html')));
+app.get('/test', (req, res) => { res.set('Cache-Control','no-cache'); res.sendFile(path.join(__dirname, 'public', 'test.html')); });
+app.get('/tests', (req, res) => res.sendFile(path.join(__dirname, 'public', 'tests.html')));
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`✅ Servidor corriendo en http://localhost:${PORT}`));
