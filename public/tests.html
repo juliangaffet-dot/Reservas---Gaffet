@@ -42,6 +42,16 @@
     .btn.danger { border-color:var(--red); color:var(--red); }
     .btn.sm { padding:6px 10px; font-size:12px; }
     .hint { font-size:12px; color:var(--muted); margin-top:8px; }
+    .cat-top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .cat-top h3 { margin:0; }
+    .cat-top select { padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:13px; }
+    .cat { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; }
+    .tcard { border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; background:var(--cream); }
+    .tcard h4 { font-family:'Montserrat',sans-serif; font-weight:700; font-size:15px; }
+    .tcard p { font-size:12.5px; color:var(--muted); line-height:1.45; }
+    .tcard .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+    .tcard.soon { background:#fff; border-style:dashed; justify-content:center; align-items:center; text-align:center; color:var(--muted); font-size:13px; min-height:120px; }
+    .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:10px; background:var(--olive-light); color:var(--olive-dark); font-weight:600; }
 
     .tools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
     .tools input { flex:1 1 220px; padding:11px 14px; border:1px solid var(--line); border-radius:10px; font-size:14px; font-family:inherit; }
@@ -94,14 +104,12 @@
 
   <main>
     <div class="box">
-      <h3>LINK PARA MANDAR A LOS PACIENTES</h3>
-      <div class="linkrow">
-        <code id="link-test"></code>
+      <div class="cat-top">
+        <h3>TESTS DISPONIBLES</h3>
         <select id="sel-prof" aria-label="Profesional"><option value="">Sin profesional</option></select>
-        <button class="btn" id="btn-copiar">Copiar</button>
-        <a class="btn wa" id="btn-wa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
       </div>
-      <div class="hint">Örebro corto (10 ítems) + PSFS (hasta 5 actividades). Si elegís un profesional, el link ya lo trae marcado.</div>
+      <div class="cat" id="catalogo"></div>
+      <div class="hint">“Completar en esta tablet” abre el test en este dispositivo para que el paciente lo haga en el consultorio; al terminar, la pantalla queda lista para el siguiente. Si elegís un profesional, el test ya lo trae marcado.</div>
     </div>
 
     <div class="tools">
@@ -196,8 +204,19 @@
   document.getElementById('btn-recargar').addEventListener('click', recargar);
   document.getElementById('buscar').addEventListener('input', render);
 
-  // ─── Link para pacientes ───
-  function linkTest(prof) { return location.origin + '/test' + (prof ? '?p=' + encodeURIComponent(prof) : ''); }
+  // ─── Catálogo de tests ───
+  // Para sumar un test nuevo: agregarlo a esta lista (con su página y su ruta en el servidor).
+  const CATALOGO = [
+    { id: 'orebro-psfs', nombre: 'Örebro corto + PSFS', desc: 'Riesgo de cronicidad (10 ítems) y función en 5 actividades elegidas por el paciente. Unos 5 minutos.', ruta: '/test' }
+  ];
+
+  function linkTest(prof, ruta) { return location.origin + (ruta || '/test') + (prof ? '?p=' + encodeURIComponent(prof) : ''); }
+  function linkTablet(prof, ruta, token) {
+    const q = new URLSearchParams({ modo: 'tablet' });
+    if (prof) q.set('p', prof);
+    if (token) q.set('r', token);
+    return (ruta || '/test') + '?' + q.toString();
+  }
   function waHref(link, reeval) {
     const msg = reeval
       ? 'Hola! Te paso el cuestionario de reevaluación de Kine House. Lleva unos 5 minutos: ' + link
@@ -206,15 +225,36 @@
   }
   function actualizarLink() {
     const prof = document.getElementById('sel-prof').value;
-    const l = linkTest(prof);
-    document.getElementById('link-test').textContent = l;
-    document.getElementById('btn-wa').href = waHref(l, false);
+    const cat = document.getElementById('catalogo');
+    cat.textContent = '';
+    CATALOGO.forEach(t => {
+      const c = el('div', { class: 'tcard' });
+      c.appendChild(el('h4', null, t.nombre));
+      c.appendChild(el('p', null, t.desc));
+      const row = el('div', { class: 'row' });
+      const tab = el('a', { class: 'btn fill', href: linkTablet(prof, t.ruta) }, 'Completar en esta tablet');
+      row.appendChild(tab);
+      const l = linkTest(prof, t.ruta);
+      const cp = el('button', { class: 'btn' }, 'Copiar link');
+      cp.addEventListener('click', () => copiar(l));
+      row.appendChild(cp);
+      row.appendChild(el('a', { class: 'btn wa', href: waHref(l, false), target: '_blank', rel: 'noopener' }, 'WhatsApp'));
+      c.appendChild(row);
+      cat.appendChild(c);
+    });
+    cat.appendChild(el('div', { class: 'tcard soon' }, 'Próximos tests: se suman acá'));
   }
-  document.getElementById('sel-prof').addEventListener('change', actualizarLink);
-  document.getElementById('btn-copiar').addEventListener('click', () => copiar(document.getElementById('link-test').textContent));
+  document.getElementById('sel-prof').addEventListener('change', () => {
+    try { localStorage.setItem('kh_tests_prof', document.getElementById('sel-prof').value); } catch (e) {}
+    actualizarLink();
+    render();
+  });
   fetch('/api/profesionales').then(r => r.json()).then(d => {
     const sel = document.getElementById('sel-prof');
     (d.profesionales || []).forEach(p => { PROFS[p.id] = p.nombre; sel.appendChild(el('option', { value: p.id }, p.nombre)); });
+    let g = ''; try { g = localStorage.getItem('kh_tests_prof') || ''; } catch (e) {}
+    if (g && PROFS[g]) sel.value = g;
+    actualizarLink();
     render();
   }).catch(() => {});
   actualizarLink();
@@ -269,11 +309,12 @@
       const sc1 = el('div', { class: 'scroll' });
       const t1 = el('table');
       const hr = el('tr');
-      ['Fecha', 'Örebro', 'Cambio', 'Riesgo', 'PSFS prom.', 'Cambio', ''].forEach((x, i) => hr.appendChild(el('th', { class: (i === 1 || i === 2 || i === 4 || i === 5) ? 'num' : '' }, x)));
+      ['Fecha', 'Vía', 'Örebro', 'Cambio', 'Riesgo', 'PSFS prom.', 'Cambio', ''].forEach((x, i) => hr.appendChild(el('th', { class: (i === 2 || i === 3 || i === 5 || i === 6) ? 'num' : '' }, x)));
       t1.appendChild(hr);
       g.tests.forEach((t, i) => {
         const tr = el('tr');
         tr.appendChild(el('td', null, fecha(t.creado)));
+        const cv = el('td'); cv.appendChild(el('span', { class: 'tag' }, t.modo === 'tablet' ? 'Tablet' : 'Link')); tr.appendChild(cv);
         tr.appendChild(el('td', { class: 'num' }, String(t.orebro_total)));
         const c1 = el('td', { class: 'num' }); c1.appendChild(i ? delta(g.tests[i - 1].orebro_total, t.orebro_total, true) : el('span', null, '—')); tr.appendChild(c1);
         const c2 = el('td'); c2.appendChild(el('span', { class: 'badge ' + riesgo(t.orebro_total) }, riesgo(t.orebro_total))); tr.appendChild(c2);
@@ -335,6 +376,8 @@
       // Reevaluación
       const ac = el('div', { class: 'acts' });
       const linkR = location.origin + '/test?r=' + encodeURIComponent(ult.token);
+      const prof = document.getElementById('sel-prof').value || ult.profesional || '';
+      ac.appendChild(el('a', { class: 'btn fill', href: linkTablet(prof, '/test', ult.token) }, 'Reevaluar en esta tablet'));
       const bc = el('button', { class: 'btn' }, 'Copiar link de reevaluación');
       bc.addEventListener('click', () => copiar(linkR));
       ac.appendChild(bc);
