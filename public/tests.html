@@ -109,7 +109,7 @@
         <select id="sel-prof" aria-label="Profesional"><option value="">Sin profesional</option></select>
       </div>
       <div class="cat" id="catalogo"></div>
-      <div class="hint">“Completar en esta tablet” abre el test en este dispositivo para que el paciente lo haga en el consultorio; al terminar, la pantalla queda lista para el siguiente. Si elegís un profesional, el test ya lo trae marcado.</div>
+      <div class="hint">“Completar” abre el test en este dispositivo para que el paciente lo haga en el consultorio; al terminar, la pantalla queda lista para el siguiente. Si elegís un profesional, el test ya lo trae marcado.</div>
     </div>
 
     <div class="tools">
@@ -232,13 +232,8 @@
       c.appendChild(el('h4', null, t.nombre));
       c.appendChild(el('p', null, t.desc));
       const row = el('div', { class: 'row' });
-      const tab = el('a', { class: 'btn fill', href: linkTablet(prof, t.ruta) }, 'Completar en esta tablet');
+      const tab = el('a', { class: 'btn fill', href: linkTablet(prof, t.ruta) }, 'Completar');
       row.appendChild(tab);
-      const l = linkTest(prof, t.ruta);
-      const cp = el('button', { class: 'btn' }, 'Copiar link');
-      cp.addEventListener('click', () => copiar(l));
-      row.appendChild(cp);
-      row.appendChild(el('a', { class: 'btn wa', href: waHref(l, false), target: '_blank', rel: 'noopener' }, 'WhatsApp'));
       c.appendChild(row);
       cat.appendChild(c);
     });
@@ -286,7 +281,7 @@
     const q = norm(document.getElementById('buscar').value);
     const grupos = agrupar().filter(g => !q || g.k.includes(q));
     document.getElementById('count').textContent = grupos.length + (grupos.length === 1 ? ' paciente' : ' pacientes') + ' · ' + TESTS.length + ' tests';
-    if (!grupos.length) { lista.appendChild(el('div', { class: 'empty' }, TESTS.length ? 'No hay pacientes con ese nombre.' : 'Todavía no hay tests. Mandá el link de arriba a tus pacientes.')); return; }
+    if (!grupos.length) { lista.appendChild(el('div', { class: 'empty' }, TESTS.length ? 'No hay pacientes con ese nombre.' : 'Todavía no hay tests. Tocá “Completar” para que un paciente haga el primero.')); return; }
 
     grupos.forEach(g => {
       const ult = g.tests[g.tests.length - 1];
@@ -377,14 +372,7 @@
       const ac = el('div', { class: 'acts' });
       const linkR = location.origin + '/test?r=' + encodeURIComponent(ult.token);
       const prof = document.getElementById('sel-prof').value || ult.profesional || '';
-      ac.appendChild(el('a', { class: 'btn fill', href: linkTablet(prof, '/test', ult.token) }, 'Reevaluar en esta tablet'));
-      const bc = el('button', { class: 'btn' }, 'Copiar link de reevaluación');
-      bc.addEventListener('click', () => copiar(linkR));
-      ac.appendChild(bc);
-      const msg = 'Hola! Te paso el cuestionario de reevaluación de Kine House. Lleva unos 5 minutos: ' + linkR;
-      const numWa = telWa(ult.telefono);
-      const wa = el('a', { class: 'btn wa', target: '_blank', rel: 'noopener', href: numWa ? 'https://wa.me/' + numWa + '?text=' + encodeURIComponent(msg) : waHref(linkR, true) }, 'Mandar reevaluación por WhatsApp');
-      ac.appendChild(wa);
+      ac.appendChild(el('a', { class: 'btn fill', href: linkTablet(prof, '/test', ult.token) }, 'Reevaluar'));
       if (ult.telefono) ac.appendChild(el('span', { class: 'hint', style: 'margin:0;align-self:center' }, 'Tel.: ' + ult.telefono));
       b.appendChild(ac);
       b.appendChild(el('div', { class: 'hint' }, 'La reevaluación le precarga sus mismas actividades de la PSFS para que las vuelva a puntuar.'));
