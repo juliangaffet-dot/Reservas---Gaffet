@@ -1140,6 +1140,8 @@ db.exec(`
     origen_id INTEGER              -- test anterior (si es reevaluación)
   );
 `);
+try { db.exec(`ALTER TABLE tests_pacientes ADD COLUMN tipo TEXT DEFAULT 'orebro-psfs'`); } catch(e) {}
+try { db.exec(`ALTER TABLE tests_pacientes ADD COLUMN modo TEXT DEFAULT 'link'`); } catch(e) {}
 
 const OREBRO_DURACION = ['0–1 semana','1–2 semanas','3–4 semanas','4–5 semanas','6–8 semanas','9–11 semanas','3–6 meses','6–9 meses','9–12 meses','Más de 1 año'];
 
@@ -1158,7 +1160,7 @@ function limiteEnvios(req, res, next) {
   const ip = req.headers['x-forwarded-for'] ? String(req.headers['x-forwarded-for']).split(',')[0].trim() : req.ip;
   const ahora = Date.now();
   const lista = (enviosPorIp.get(ip) || []).filter(t => ahora - t < 60 * 60 * 1000);
-  if (lista.length >= 10) return res.status(429).json({ error: 'Demasiados envíos. Probá más tarde.' });
+  if (lista.length >= 40) return res.status(429).json({ error: 'Demasiados envíos. Probá más tarde.' });
   lista.push(ahora);
   enviosPorIp.set(ip, lista);
   next();
@@ -1168,7 +1170,8 @@ function testParaPanel(row) {
   return {
     id: row.id, creado: row.creado, nombre: row.nombre, telefono: row.telefono || '',
     profesional: row.profesional || '', orebro: JSON.parse(row.orebro), orebro_total: row.orebro_total,
-    psfs: JSON.parse(row.psfs), psfs_promedio: row.psfs_promedio, token: row.token, origen_id: row.origen_id
+    psfs: JSON.parse(row.psfs), psfs_promedio: row.psfs_promedio, token: row.token, origen_id: row.origen_id,
+    tipo: row.tipo || 'orebro-psfs', modo: row.modo || 'link'
   };
 }
 
@@ -1216,8 +1219,9 @@ app.post('/api/tests', limiteEnvios, (req, res) => {
 
     const total = calcularOrebro(r);
     const token = crypto.randomBytes(12).toString('hex');
-    const info = db.prepare(`INSERT INTO tests_pacientes (nombre, telefono, profesional, orebro, orebro_total, psfs, psfs_promedio, token, origen_id)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(nombre, tel, prof, JSON.stringify(r), total, JSON.stringify(psfs), psfsPromedio, token, origenId);
+    const modo = b.modo === 'tablet' ? 'tablet' : 'link';
+    const info = db.prepare(`INSERT INTO tests_pacientes (nombre, telefono, profesional, orebro, orebro_total, psfs, psfs_promedio, token, origen_id, tipo, modo)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(nombre, tel, prof, JSON.stringify(r), total, JSON.stringify(psfs), psfsPromedio, token, origenId, 'orebro-psfs', modo);
 
     res.json({ ok: true, id: info.lastInsertRowid, orebro_total: total, psfs_promedio: psfsPromedio });
   } catch (e) {
