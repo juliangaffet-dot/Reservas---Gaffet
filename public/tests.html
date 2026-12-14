@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kine House — Tests de pacientes</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --olive:#7b753f; --olive-dark:#5c5830; --olive-light:#efe8dc; --dark:#3c393a; --cream:#faf4f0; --line:#ddd5c8; --muted:#5e5a52; --red:#b03a2e; --red-bg:#f8e1dd; --green:#3d6b28; --green-bg:#dfeed6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',sans-serif; background:var(--cream); color:var(--dark); -webkit-font-smoothing:antialiased; }
+    button { font-family:inherit; cursor:pointer; }
+
+    .login { max-width:360px; margin:14vh auto; padding:0 24px; text-align:center; }
+    .login .logo { width:64px; height:64px; border-radius:14px; background:var(--dark); color:var(--cream); display:flex; align-items:center; justify-content:center; font-family:'Montserrat',sans-serif; font-weight:800; margin:0 auto 18px; }
+    .login h2 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:22px; margin-bottom:6px; }
+    .login p { color:var(--muted); font-size:14px; margin-bottom:18px; }
+    .login input { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:15px; margin-bottom:12px; font-family:inherit; }
+    .login button { width:100%; padding:12px; border:none; border-radius:10px; background:var(--olive); color:#fff; font-size:15px; font-weight:600; }
+    .login .e { color:var(--red); font-size:13px; margin-top:8px; display:none; }
+
+    .app { display:none; }
+    .top { position:relative; background:var(--dark); color:var(--cream); padding:22px 24px; overflow:hidden; }
+    .top::after { content:''; position:absolute; inset:0; background:var(--olive); clip-path:polygon(80% 0,100% 0,100% 100%,68% 100%); }
+    .top > * { position:relative; z-index:1; }
+    .top-row { max-width:1000px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; letter-spacing:4px; color:#d9d3b0; }
+    .top h1 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:24px; margin-top:4px; }
+    .top a, .top button { color:var(--cream); background:none; border:1px solid rgba(255,255,255,.35); border-radius:8px; padding:6px 12px; font-size:12.5px; text-decoration:none; }
+
+    main { max-width:1000px; margin:0 auto; padding:22px 18px 60px; display:flex; flex-direction:column; gap:16px; }
+    .box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+    .box h3 { font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; letter-spacing:2px; color:var(--olive); margin-bottom:10px; }
+    .linkrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .linkrow code { flex:1 1 260px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; overflow-wrap:anywhere; }
+    .linkrow select { padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:13px; }
+    .btn { padding:9px 14px; border-radius:8px; border:1px solid var(--olive); background:#fff; color:var(--olive-dark); font-size:13px; font-weight:600; text-decoration:none; display:inline-block; }
+    .btn.fill { background:var(--olive); color:#fff; }
+    .btn.wa { background:#25a45a; border-color:#25a45a; color:#fff; }
+    .btn.danger { border-color:var(--red); color:var(--red); }
+    .btn.sm { padding:6px 10px; font-size:12px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:8px; }
+
+    .tools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .tools input { flex:1 1 220px; padding:11px 14px; border:1px solid var(--line); border-radius:10px; font-size:14px; font-family:inherit; }
+    .count { font-size:13px; color:var(--muted); }
+
+    .pac { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+    .pac-h { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:14px 18px; cursor:pointer; }
+    .pac-name { font-family:'Montserrat',sans-serif; font-weight:700; font-size:16px; flex:1 1 200px; }
+    .pac-sub { font-size:12px; color:var(--muted); font-weight:400; font-family:'Inter',sans-serif; margin-top:2px; }
+    .kpi { text-align:center; min-width:86px; }
+    .kpi b { display:block; font-family:'Montserrat',sans-serif; font-size:20px; }
+    .kpi span { font-size:11px; color:var(--muted); }
+    .badge { display:inline-block; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+    .badge.alto { background:var(--red-bg); color:var(--red); }
+    .badge.bajo { background:var(--green-bg); color:var(--green); }
+    .pac-b { display:none; border-top:1px solid var(--line); padding:16px 18px; }
+    .pac.open .pac-b { display:block; }
+
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { border-bottom:1px solid var(--line); padding:8px 8px; text-align:left; vertical-align:top; }
+    th { font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:.5px; color:var(--muted); font-weight:700; }
+    td.num, th.num { text-align:right; white-space:nowrap; }
+    .scroll { overflow-x:auto; }
+    .sub { font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; letter-spacing:1.5px; color:var(--olive); margin:16px 0 8px; }
+    .up { color:var(--green); font-weight:600; }
+    .down { color:var(--red); font-weight:600; }
+    .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .empty { text-align:center; color:var(--muted); padding:40px 10px; font-size:14px; }
+    .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--dark); color:#fff; padding:10px 16px; border-radius:10px; font-size:13px; display:none; z-index:20; }
+  </style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <div class="logo">KH</div>
+  <h2>Tests de pacientes</h2>
+  <p>Ingresá la contraseña del equipo</p>
+  <input type="password" id="pass" placeholder="Contraseña">
+  <button id="btn-login">Ingresar</button>
+  <div class="e" id="login-e">Contraseña incorrecta</div>
+</div>
+
+<div class="app" id="app">
+  <div class="top">
+    <div class="top-row">
+      <div><div class="brand">KINE HOUSE</div><h1>Tests de pacientes</h1></div>
+      <a href="/staff">← Panel</a>
+    </div>
+  </div>
+
+  <main>
+    <div class="box">
+      <h3>LINK PARA MANDAR A LOS PACIENTES</h3>
+      <div class="linkrow">
+        <code id="link-test"></code>
+        <select id="sel-prof" aria-label="Profesional"><option value="">Sin profesional</option></select>
+        <button class="btn" id="btn-copiar">Copiar</button>
+        <a class="btn wa" id="btn-wa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+      </div>
+      <div class="hint">Örebro corto (10 ítems) + PSFS (hasta 5 actividades). Si elegís un profesional, el link ya lo trae marcado.</div>
+    </div>
+
+    <div class="tools">
+      <input type="search" id="buscar" placeholder="Buscar paciente…">
+      <span class="count" id="count"></span>
+      <button class="btn sm" id="btn-recargar">Actualizar</button>
+    </div>
+
+    <div id="lista"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'kh_panel_pass';
+  let PASS = '';
+  let TESTS = [];
+  let PROFS = {};
+  const abiertos = new Set();
+
+  const ITEMS = [
+    'Duración del dolor', 'Dolor última semana', 'Actividad liviana 1 h (invertido)', 'Dormir a la noche (invertido)',
+    'Tensión / ansiedad', 'Ánimo deprimido', 'Riesgo de que persista', 'Trabajar en 6 meses (invertido)',
+    'Si aumenta el dolor, debo parar', 'No debería trabajar con este dolor'
+  ];
+  const DURACION = ['0–1 semana','1–2 semanas','3–4 semanas','4–5 semanas','6–8 semanas','9–11 semanas','3–6 meses','6–9 meses','9–12 meses','Más de 1 año'];
+  const INVERTIDOS = [2, 3, 7]; // índices 0-based de los ítems 3, 4 y 8
+
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    if (attrs) Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 2200);
+  }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
+  function fecha(s) {
+    if (!s) return '';
+    const [d, h] = s.split(' ');
+    const [y, m, dd] = d.split('-');
+    return dd + '/' + m + '/' + y.slice(2) + (h ? ' ' + h.slice(0, 5) : '');
+  }
+  // Teléfono argentino a formato WhatsApp (549 + código de área + número). Si no se puede, devuelve ''.
+  function telWa(t) {
+    let d = String(t || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.startsWith('549') && d.length === 13) return d;
+    if (d.startsWith('54') && d.length === 12) return '549' + d.slice(2);
+    if (d.startsWith('0')) d = d.slice(1);
+    d = d.replace(/^(\d{2,4})15(\d{6,8})$/, (m, a, n) => (a.length + n.length === 10 ? a + n : m));
+    return d.length === 10 ? '549' + d : '';
+  }
+  function riesgo(total) { return total > 50 ? 'alto' : 'bajo'; }
+  async function copiar(txt) {
+    try { await navigator.clipboard.writeText(txt); toast('Link copiado'); }
+    catch (e) { prompt('Copiá el link:', txt); }
+  }
+
+  // ─── Login ───
+  async function entrar(pass) {
+    const r = await fetch('/api/tests', { headers: { 'x-panel-password': pass } }).catch(() => null);
+    if (!r || r.status === 401) return false;
+    PASS = pass;
+    TESTS = await r.json();
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    render();
+    return true;
+  }
+  document.getElementById('btn-login').addEventListener('click', login);
+  document.getElementById('pass').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+  async function login() {
+    const p = document.getElementById('pass').value;
+    if (!p) return;
+    if (await entrar(p)) { try { localStorage.setItem(STORAGE_KEY, p); } catch (e) {} }
+    else document.getElementById('login-e').style.display = 'block';
+  }
+  (async function () {
+    let g = null; try { g = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (g && !(await entrar(g))) { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
+  })();
+
+  async function recargar() {
+    const r = await fetch('/api/tests', { headers: { 'x-panel-password': PASS } });
+    if (r.ok) { TESTS = await r.json(); render(); toast('Actualizado'); }
+  }
+  document.getElementById('btn-recargar').addEventListener('click', recargar);
+  document.getElementById('buscar').addEventListener('input', render);
+
+  // ─── Link para pacientes ───
+  function linkTest(prof) { return location.origin + '/test' + (prof ? '?p=' + encodeURIComponent(prof) : ''); }
+  function waHref(link, reeval) {
+    const msg = reeval
+      ? 'Hola! Te paso el cuestionario de reevaluación de Kine House. Lleva unos 5 minutos: ' + link
+      : 'Hola! Te paso un cuestionario corto de Kine House para tu evaluación. Lleva unos 5 minutos: ' + link;
+    return 'https://wa.me/?text=' + encodeURIComponent(msg);
+  }
+  function actualizarLink() {
+    const prof = document.getElementById('sel-prof').value;
+    const l = linkTest(prof);
+    document.getElementById('link-test').textContent = l;
+    document.getElementById('btn-wa').href = waHref(l, false);
+  }
+  document.getElementById('sel-prof').addEventListener('change', actualizarLink);
+  document.getElementById('btn-copiar').addEventListener('click', () => copiar(document.getElementById('link-test').textContent));
+  fetch('/api/profesionales').then(r => r.json()).then(d => {
+    const sel = document.getElementById('sel-prof');
+    (d.profesionales || []).forEach(p => { PROFS[p.id] = p.nombre; sel.appendChild(el('option', { value: p.id }, p.nombre)); });
+    render();
+  }).catch(() => {});
+  actualizarLink();
+
+  // ─── Listado ───
+  function agrupar() {
+    const g = new Map();
+    TESTS.forEach(t => {
+      const k = norm(t.nombre);
+      if (!g.has(k)) g.set(k, []);
+      g.get(k).push(t);
+    });
+    // dentro de cada paciente: del más viejo al más nuevo
+    const out = [...g.entries()].map(([k, arr]) => ({ k, tests: arr.slice().sort((a, b) => (a.creado < b.creado ? -1 : a.creado > b.creado ? 1 : a.id - b.id)) }));
+    out.sort((a, b) => (a.tests[a.tests.length - 1].creado < b.tests[b.tests.length - 1].creado ? 1 : -1));
+    return out;
+  }
+
+  function delta(a, b, mejorBaja) {
+    const d = Math.round((b - a) * 10) / 10;
+    if (d === 0) return el('span', null, '=');
+    const mejora = mejorBaja ? d < 0 : d > 0;
+    return el('span', { class: mejora ? 'up' : 'down' }, (d > 0 ? '+' : '') + d);
+  }
+
+  function render() {
+    const lista = document.getElementById('lista');
+    lista.textContent = '';
+    const q = norm(document.getElementById('buscar').value);
+    const grupos = agrupar().filter(g => !q || g.k.includes(q));
+    document.getElementById('count').textContent = grupos.length + (grupos.length === 1 ? ' paciente' : ' pacientes') + ' · ' + TESTS.length + ' tests';
+    if (!grupos.length) { lista.appendChild(el('div', { class: 'empty' }, TESTS.length ? 'No hay pacientes con ese nombre.' : 'Todavía no hay tests. Mandá el link de arriba a tus pacientes.')); return; }
+
+    grupos.forEach(g => {
+      const ult = g.tests[g.tests.length - 1];
+      const pac = el('div', { class: 'pac' + (abiertos.has(g.k) ? ' open' : '') });
+      const h = el('div', { class: 'pac-h' });
+      const nm = el('div', { class: 'pac-name' }, ult.nombre);
+      const sub = el('div', { class: 'pac-sub' }, 'Último: ' + fecha(ult.creado) + (ult.profesional ? ' · ' + (PROFS[ult.profesional] || ult.profesional) : '') + ' · ' + g.tests.length + (g.tests.length === 1 ? ' evaluación' : ' evaluaciones'));
+      nm.appendChild(sub);
+      h.appendChild(nm);
+      const k1 = el('div', { class: 'kpi' }); k1.appendChild(el('b', null, String(ult.orebro_total))); k1.appendChild(el('span', null, 'Örebro /100')); h.appendChild(k1);
+      const k2 = el('div', { class: 'kpi' }); k2.appendChild(el('b', null, String(ult.psfs_promedio))); k2.appendChild(el('span', null, 'PSFS /10')); h.appendChild(k2);
+      h.appendChild(el('span', { class: 'badge ' + riesgo(ult.orebro_total) }, 'Riesgo ' + riesgo(ult.orebro_total)));
+      h.addEventListener('click', () => { abiertos.has(g.k) ? abiertos.delete(g.k) : abiertos.add(g.k); pac.classList.toggle('open'); });
+      pac.appendChild(h);
+
+      const b = el('div', { class: 'pac-b' });
+
+      // Evolución
+      b.appendChild(el('div', { class: 'sub' }, 'EVOLUCIÓN'));
+      const sc1 = el('div', { class: 'scroll' });
+      const t1 = el('table');
+      const hr = el('tr');
+      ['Fecha', 'Örebro', 'Cambio', 'Riesgo', 'PSFS prom.', 'Cambio', ''].forEach((x, i) => hr.appendChild(el('th', { class: (i === 1 || i === 2 || i === 4 || i === 5) ? 'num' : '' }, x)));
+      t1.appendChild(hr);
+      g.tests.forEach((t, i) => {
+        const tr = el('tr');
+        tr.appendChild(el('td', null, fecha(t.creado)));
+        tr.appendChild(el('td', { class: 'num' }, String(t.orebro_total)));
+        const c1 = el('td', { class: 'num' }); c1.appendChild(i ? delta(g.tests[i - 1].orebro_total, t.orebro_total, true) : el('span', null, '—')); tr.appendChild(c1);
+        const c2 = el('td'); c2.appendChild(el('span', { class: 'badge ' + riesgo(t.orebro_total) }, riesgo(t.orebro_total))); tr.appendChild(c2);
+        tr.appendChild(el('td', { class: 'num' }, String(t.psfs_promedio)));
+        const c3 = el('td', { class: 'num' }); c3.appendChild(i ? delta(g.tests[i - 1].psfs_promedio, t.psfs_promedio, false) : el('span', null, '—')); tr.appendChild(c3);
+        const c4 = el('td', { class: 'num' });
+        const del = el('button', { class: 'btn sm danger' }, 'Borrar');
+        del.addEventListener('click', async (ev) => {
+          ev.stopPropagation();
+          if (!confirm('¿Borrar el test del ' + fecha(t.creado) + ' de ' + t.nombre + '? No se puede deshacer.')) return;
+          const r = await fetch('/api/tests/' + t.id, { method: 'DELETE', headers: { 'x-panel-password': PASS } });
+          if (r.ok) { TESTS = TESTS.filter(x => x.id !== t.id); render(); toast('Test borrado'); }
+        });
+        c4.appendChild(del); tr.appendChild(c4);
+        t1.appendChild(tr);
+      });
+      sc1.appendChild(t1); b.appendChild(sc1);
+
+      // PSFS por actividad
+      b.appendChild(el('div', { class: 'sub' }, 'PSFS POR ACTIVIDAD'));
+      const actividades = [];
+      g.tests.forEach(t => t.psfs.forEach(p => { if (!actividades.some(a => norm(a) === norm(p.actividad))) actividades.push(p.actividad); }));
+      const sc2 = el('div', { class: 'scroll' });
+      const t2 = el('table');
+      const hr2 = el('tr'); hr2.appendChild(el('th', null, 'Actividad'));
+      g.tests.forEach(t => hr2.appendChild(el('th', { class: 'num' }, fecha(t.creado).split(' ')[0])));
+      t2.appendChild(hr2);
+      actividades.forEach(a => {
+        const tr = el('tr'); tr.appendChild(el('td', null, a));
+        g.tests.forEach(t => { const p = t.psfs.find(x => norm(x.actividad) === norm(a)); tr.appendChild(el('td', { class: 'num' }, p ? String(p.valor) : '—')); });
+        t2.appendChild(tr);
+      });
+      sc2.appendChild(t2); b.appendChild(sc2);
+
+      // Örebro por ítem
+      b.appendChild(el('div', { class: 'sub' }, 'ÖREBRO POR ÍTEM (respuesta marcada · puntaje)'));
+      const sc3 = el('div', { class: 'scroll' });
+      const t3 = el('table');
+      const hr3 = el('tr'); hr3.appendChild(el('th', null, 'Ítem'));
+      g.tests.forEach(t => hr3.appendChild(el('th', { class: 'num' }, fecha(t.creado).split(' ')[0])));
+      t3.appendChild(hr3);
+      ITEMS.forEach((it, i) => {
+        const tr = el('tr'); tr.appendChild(el('td', null, (i + 1) + '. ' + it));
+        g.tests.forEach(t => {
+          const v = t.orebro[i];
+          let txt;
+          if (i === 0) txt = DURACION[v - 1] + ' · ' + v;
+          else if (INVERTIDOS.includes(i)) txt = v + ' · ' + (10 - v);
+          else txt = v + ' · ' + v;
+          tr.appendChild(el('td', { class: 'num' }, txt));
+        });
+        t3.appendChild(tr);
+      });
+      const trT = el('tr'); trT.appendChild(el('td', { style: 'font-weight:600' }, 'Total'));
+      g.tests.forEach(t => trT.appendChild(el('td', { class: 'num', style: 'font-weight:600' }, String(t.orebro_total))));
+      t3.appendChild(trT);
+      sc3.appendChild(t3); b.appendChild(sc3);
+
+      // Reevaluación
+      const ac = el('div', { class: 'acts' });
+      const linkR = location.origin + '/test?r=' + encodeURIComponent(ult.token);
+      const bc = el('button', { class: 'btn' }, 'Copiar link de reevaluación');
+      bc.addEventListener('click', () => copiar(linkR));
+      ac.appendChild(bc);
+      const msg = 'Hola! Te paso el cuestionario de reevaluación de Kine House. Lleva unos 5 minutos: ' + linkR;
+      const numWa = telWa(ult.telefono);
+      const wa = el('a', { class: 'btn wa', target: '_blank', rel: 'noopener', href: numWa ? 'https://wa.me/' + numWa + '?text=' + encodeURIComponent(msg) : waHref(linkR, true) }, 'Mandar reevaluación por WhatsApp');
+      ac.appendChild(wa);
+      if (ult.telefono) ac.appendChild(el('span', { class: 'hint', style: 'margin:0;align-self:center' }, 'Tel.: ' + ult.telefono));
+      b.appendChild(ac);
+      b.appendChild(el('div', { class: 'hint' }, 'La reevaluación le precarga sus mismas actividades de la PSFS para que las vuelva a puntuar.'));
+
+      pac.appendChild(b);
+      lista.appendChild(pac);
+    });
+  }
+</script>
+</body>
+</html>
