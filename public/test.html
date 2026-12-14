@@ -127,6 +127,8 @@
     <h2>¡Listo, gracias!</h2>
     <p>Tus respuestas ya le llegaron a tu kinesiólogo/a. Si querés, avisale por WhatsApp que ya lo completaste.</p>
     <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+    <button type="button" class="send" id="btn-nuevo" style="display:none;max-width:320px;margin:0 auto">Nuevo paciente</button>
+    <div class="err" id="reset-info" style="color:var(--muted);padding-top:10px"></div>
   </div>
 
   <footer>Kine House · Cmte. Piedrabuena 820, Salta · @kinehouse__</footer>
@@ -150,6 +152,11 @@
   const psfsValores = new Array(5).fill(null);
   const params = new URLSearchParams(location.search);
   const tokenReeval = params.get('r') || '';
+  const modoTablet = params.get('modo') === 'tablet';
+  if (modoTablet) {
+    document.querySelector('.hero p').textContent = 'Completalo acá mismo, lleva unos 5 minutos. Cuando termines, tocá Enviar.';
+    document.querySelector('footer').style.display = 'none';
+  }
 
   function el(tag, attrs, text) {
     const e = document.createElement(tag);
@@ -319,7 +326,8 @@
           profesional: document.getElementById('profesional').value,
           orebro: respuestas,
           psfs,
-          reevaluacion: tokenReeval || undefined
+          reevaluacion: tokenReeval || undefined,
+          modo: modoTablet ? 'tablet' : 'link'
         })
       });
       const d = await r.json().catch(() => ({}));
@@ -330,6 +338,18 @@
       document.querySelector('.progress').style.display = 'none';
       document.getElementById('done').style.display = 'block';
       window.scrollTo(0, 0);
+      if (modoTablet) {
+        document.getElementById('wa').style.display = 'none';
+        document.querySelector('#done p').textContent = 'Tus respuestas quedaron guardadas. Ya podés devolverle la tablet a tu kinesiólogo/a.';
+        const nuevo = document.getElementById('btn-nuevo');
+        nuevo.style.display = 'block';
+        const limpiar = () => { location.href = '/test?modo=tablet' + (params.get('p') ? '&p=' + encodeURIComponent(params.get('p')) : ''); };
+        nuevo.addEventListener('click', limpiar);
+        let seg = 60;
+        const info = document.getElementById('reset-info');
+        const tick = () => { info.textContent = 'La pantalla se limpia sola en ' + seg + ' s.'; if (seg-- <= 0) limpiar(); else setTimeout(tick, 1000); };
+        tick();
+      }
     } catch (e) {
       err.textContent = e.message || 'No se pudo enviar. Revisá tu conexión y probá de nuevo.';
       btn.disabled = false; btn.textContent = 'Enviar respuestas';
